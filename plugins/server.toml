@@ -1,0 +1,332 @@
+category = "server"
+
+[[plugin]]
+name = "Apache"
+description = "Apache HTTP Server"
+website = "https://httpd.apache.org"
+matches = [ { search = "header:server", regex = '^Apache(?:/([\d.]+))?(?:\s*\(([^)]+)\))?', version = 1, os = 2 } ]
+
+[[plugin]]
+name = "nginx"
+description = "nginx web server and reverse proxy"
+website = "https://nginx.org"
+matches = [ { search = "header:server", regex = '(?i)^nginx(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "OpenResty"
+description = "nginx bundled with LuaJIT"
+website = "https://openresty.org"
+matches = [ { search = "header:server", regex = '(?i)^openresty(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Tengine"
+description = "Alibaba's nginx fork"
+matches = [ { search = "header:server", regex = '(?i)^Tengine(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Microsoft-IIS"
+description = "Microsoft Internet Information Services"
+website = "https://www.iis.net"
+matches = [ { search = "header:server", regex = '^Microsoft-IIS(?:/([\d.]+))?', version = 1, os = "Windows" } ]
+
+[[plugin]]
+name = "LiteSpeed"
+description = "LiteSpeed Web Server"
+website = "https://www.litespeedtech.com"
+matches = [
+  { search = "header:server", regex = '(?i)^LiteSpeed' },
+  { search = "header:x-litespeed-cache", regex = '.' },
+]
+
+[[plugin]]
+name = "Caddy"
+description = "Caddy web server"
+website = "https://caddyserver.com"
+matches = [ { search = "header:server", regex = '^Caddy' } ]
+
+[[plugin]]
+name = "lighttpd"
+description = "lighttpd web server"
+matches = [ { search = "header:server", regex = '(?i)^lighttpd(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Envoy"
+description = "Envoy proxy"
+website = "https://www.envoyproxy.io"
+matches = [
+  { search = "header:server", regex = '^envoy' },
+  { search = "header:x-envoy-upstream-service-time", regex = '.', certainty = 75 },
+]
+
+[[plugin]]
+name = "Traefik"
+description = "Traefik reverse proxy"
+matches = [ { search = "header:server", regex = '^Traefik' } ]
+
+[[plugin]]
+name = "HAProxy"
+description = "HAProxy load balancer"
+matches = [ { search = "header:server", regex = '(?i)^haproxy' } ]
+
+[[plugin]]
+name = "gunicorn"
+description = "Python WSGI HTTP server"
+matches = [ { search = "header:server", regex = '^gunicorn(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "uvicorn"
+description = "Python ASGI server"
+matches = [ { search = "header:server", regex = '^uvicorn' } ]
+
+[[plugin]]
+name = "Werkzeug"
+description = "Python WSGI toolkit (Flask's development server)"
+matches = [ { search = "header:server", regex = 'Werkzeug(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Kestrel"
+description = "ASP.NET Core web server"
+matches = [ { search = "header:server", regex = '^Kestrel' } ]
+
+[[plugin]]
+name = "Jetty"
+description = "Eclipse Jetty Java server"
+matches = [ { search = "header:server", regex = 'Jetty(?:\(([^)]+)\))?', version = 1 } ]
+
+[[plugin]]
+name = "Apache-Tomcat"
+description = "Apache Tomcat Java servlet container"
+website = "https://tomcat.apache.org"
+matches = [
+  { search = "header:server", regex = 'Apache-Coyote(?:/([\d.]+))?', certainty = 75 },
+  { regex = 'Apache Tomcat/([\d.]+)', version = 1 },
+  { search = "title", regex = '^Apache Tomcat(?:/([\d.]+))?', version = 1 },
+]
+
+[[plugin]]
+name = "Cowboy"
+description = "Erlang HTTP server"
+matches = [ { search = "header:server", regex = '^Cowboy' } ]
+
+[[plugin]]
+name = "Phusion-Passenger"
+description = "Phusion Passenger application server"
+website = "https://www.phusionpassenger.com"
+matches = [
+  { search = "header:x-powered-by", regex = 'Phusion Passenger(?:\(R\))?(?: ([\d.]+))?', version = 1 },
+  { search = "header:server", regex = 'Phusion_Passenger/([\d.]+)', version = 1 },
+]
+
+[[plugin]]
+name = "OpenSSL"
+description = "OpenSSL, as advertised in the Server header"
+matches = [ { search = "header:server", regex = 'OpenSSL/([\d.]+[a-z]?)', version = 1 } ]
+
+[[plugin]]
+name = "mod_ssl"
+description = "Apache mod_ssl module"
+matches = [ { search = "header:server", regex = 'mod_ssl/([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Varnish"
+description = "Varnish HTTP cache"
+website = "https://varnish-cache.org"
+matches = [
+  { search = "header:x-varnish", regex = '.' },
+  { search = "header:via", regex = '(?i)varnish' },
+]
+
+[[plugin]]
+name = "Squid"
+description = "Squid caching proxy"
+matches = [
+  { search = "header:server", regex = '(?i)^squid(?:/([\d.]+))?', version = 1 },
+  { search = "header:via", regex = '(?i)squid(?:/([\d.]+))?', version = 1 },
+  { search = "header:x-squid-error", regex = '.' },
+]
+
+[[plugin]]
+name = "Google-Web-Server"
+description = "Google's front-end servers"
+matches = [ { search = "header:server", regex = '^(gws|GSE|Google Frontend|ESF)$', string = 1 } ]
+
+[[plugin]]
+name = "Webmin"
+description = "Webmin's MiniServ"
+matches = [ { search = "header:server", regex = 'MiniServ/([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "cPanel"
+description = "cPanel hosting control panel"
+matches = [ { search = "header:server", regex = '^cpsrvd' }, { search = "title", regex = '^cPanel' } ]
+
+[[plugin]]
+name = "Microsoft-HTTPAPI"
+description = "Windows HTTP.sys kernel listener"
+matches = [ { search = "header:server", regex = '^Microsoft-HTTPAPI/([\d.]+)', version = 1, os = "Windows" } ]
+
+[[plugin]]
+name = "IBM-HTTP-Server"
+description = "IBM's Apache-based web server"
+matches = [ { search = "header:server", regex = '^IBM_HTTP_Server(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Oracle-HTTP-Server"
+description = "Oracle's Apache-based web server"
+matches = [ { search = "header:server", regex = '^Oracle-HTTP-Server' } ]
+
+[[plugin]]
+name = "Oracle-WebLogic"
+description = "Oracle WebLogic Java application server"
+matches = [
+  { search = "header:x-oracle-dms-ecid", regex = '.', certainty = 75 },
+  { regex = '(?s)Error 404--Not Found.*?From RFC 2068', certainty = 75 },
+  { search = "header:server", regex = 'WebLogic(?: Server)? ?([\d.]+)?', version = 1 },
+]
+
+[[plugin]]
+name = "WildFly"
+description = "Red Hat Java application server (formerly JBoss AS)"
+matches = [
+  { search = "header:server", regex = '^WildFly/([\d.]+)', version = 1 },
+  { search = "header:x-powered-by", regex = 'JBoss(?:[- ]?(?:AS|EAP|Web))?[-/ ]?([\d.]+)?', version = 1, string = "JBoss" },
+]
+
+[[plugin]]
+name = "Undertow"
+description = "Java web server used by WildFly"
+matches = [ { search = "header:x-powered-by", regex = '^Undertow(?:/([\d.]+))?', version = 1 }, { search = "header:server", regex = '^Undertow' } ]
+
+[[plugin]]
+name = "GlassFish"
+description = "Eclipse GlassFish Java application server"
+matches = [ { search = "header:server", regex = 'GlassFish[^/\d]*([\d.]+)?', version = 1 }, { search = "header:x-powered-by", regex = 'GlassFish[^/\d]*([\d.]+)?', version = 1 } ]
+
+[[plugin]]
+name = "Resin"
+description = "Caucho Resin Java server"
+matches = [ { search = "header:server", regex = '^Resin(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Apache-Traffic-Server"
+description = "Apache caching proxy"
+matches = [ { search = "header:server", regex = '^ATS(?:/([\d.]+))?', version = 1 }, { search = "header:via", regex = 'ApacheTrafficServer(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "nginx-Unit"
+description = "NGINX Unit application server"
+matches = [ { search = "header:server", regex = '^Unit/([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Kong"
+description = "Kong API gateway"
+matches = [
+  { search = "header:via", regex = 'kong/([\d.]+)', version = 1 },
+  { search = "header:x-kong-proxy-latency", regex = '.' },
+  { search = "header:server", regex = '^kong/([\d.]+)', version = 1 },
+]
+
+[[plugin]]
+name = "Istio"
+description = "Istio service mesh ingress"
+matches = [ { search = "header:server", regex = '^istio-envoy' } ]
+
+[[plugin]]
+name = "waitress"
+description = "Python WSGI server"
+matches = [ { search = "header:server", regex = '^waitress' } ]
+
+[[plugin]]
+name = "CherryPy"
+description = "Python web server"
+matches = [ { search = "header:server", regex = 'CherryPy(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Tornado"
+description = "Python async web server"
+matches = [ { search = "header:server", regex = '^TornadoServer(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "TwistedWeb"
+description = "Python Twisted web server"
+matches = [ { search = "header:server", regex = '^TwistedWeb(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "WEBrick"
+description = "Ruby standard-library web server"
+matches = [ { search = "header:server", regex = 'WEBrick(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Yaws"
+description = "Erlang web server"
+matches = [ { search = "header:server", regex = '^Yaws(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Mongoose"
+description = "Embedded web server"
+matches = [ { search = "header:server", regex = '^Mongoose(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Boa"
+description = "Tiny web server common on embedded devices"
+matches = [ { search = "header:server", regex = '^Boa(?:/([\d.]+\S*))?', version = 1 } ]
+
+[[plugin]]
+name = "GoAhead"
+description = "Embedded web server common on cameras and routers"
+matches = [ { search = "header:server", regex = 'GoAhead(?:-Webs|-http)?(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "mini_httpd"
+description = "Small web server common on embedded devices"
+matches = [ { search = "header:server", regex = '^mini_httpd(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "thttpd"
+description = "Tiny web server"
+matches = [ { search = "header:server", regex = '^thttpd(?:/([\d.]+\w*))?', version = 1 } ]
+
+[[plugin]]
+name = "RomPager"
+description = "Embedded web server in many routers"
+matches = [ { search = "header:server", regex = 'RomPager(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "uc-httpd"
+description = "Embedded server common on DVRs and IP cameras"
+matches = [ { search = "header:server", regex = '^uc-httpd(?: ([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Zope"
+description = "Python application server"
+matches = [ { search = "header:server", regex = 'Zope/\(?(?:Zope )?([\d.]+)?', version = 1 } ]
+
+[[plugin]]
+name = "DirectAdmin"
+description = "Hosting control panel"
+matches = [ { search = "header:server", regex = '^DirectAdmin Daemon(?: v([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Proxmox-VE"
+description = "Proxmox virtualization management"
+matches = [ { search = "header:server", regex = '^pve-api-daemon(?:/([\d.]+))?', version = 1 }, { search = "title", regex = 'Proxmox Virtual Environment' } ]
+
+[[plugin]]
+name = "MinIO"
+description = "S3-compatible object storage"
+matches = [ { search = "header:server", regex = '^MinIO' } ]
+
+[[plugin]]
+name = "CouchDB"
+description = "Apache CouchDB database"
+matches = [ { search = "header:server", regex = '^CouchDB/([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "SonicWall"
+description = "SonicWall firewall"
+matches = [ { search = "header:server", regex = '(?i)^SonicWALL' } ]
+
+[[plugin]]
+name = "Nexus-Repository"
+description = "Sonatype Nexus artifact repository"
+matches = [ { search = "header:server", regex = '^Nexus/([\d.]+)', version = 1 }, { search = "title", regex = 'Nexus Repository Manager' } ]

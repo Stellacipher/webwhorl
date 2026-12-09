@@ -1,0 +1,465 @@
+category = "javascript"
+
+[[plugin]]
+name = "jQuery"
+description = "JavaScript DOM library"
+website = "https://jquery.com"
+matches = [
+  { search = "script", regex = '(?i)jquery[.-]?(\d+\.\d+(?:\.\d+)?)(?:\.slim)?(?:\.min)?\.js', version = 1 },
+  { search = "script", regex = '(?i)/jquery/(\d+\.\d+(?:\.\d+)?)/jquery', version = 1 },
+  { search = "script", regex = '(?i)jquery(?:\.min)?\.js(?:\?ver=([\d.]+))?', version = 1 },
+]
+
+[[plugin]]
+name = "jQuery-UI"
+description = "jQuery widget library"
+matches = [ { search = "script", regex = '(?i)jquery-ui[.-]?(\d+\.\d+(?:\.\d+)?)?(?:\.custom)?(?:\.min)?\.js', version = 1 }, { search = "script", regex = '(?i)/jqueryui/(\d+\.\d+(?:\.\d+)?)/', version = 1 } ]
+
+[[plugin]]
+name = "Bootstrap"
+description = "CSS/JS front-end toolkit"
+website = "https://getbootstrap.com"
+matches = [
+  { search = "script", regex = '(?i)bootstrap(?:\.bundle)?(?:\.min)?\.js' },
+  { regex = '(?i)bootstrap(?:\.min)?\.css' },
+  { regex = '(?i)bootstrap@(\d+\.\d+\.\d+)', version = 1 },
+  { regex = '(?i)/bootstrap/(\d+\.\d+\.\d+)/', version = 1 },
+]
+
+[[plugin]]
+name = "React"
+description = "UI library by Meta"
+website = "https://react.dev"
+matches = [
+  { text = "data-reactroot" },
+  { search = "script", regex = '(?i)react(?:-dom)?(?:\.production)?(?:\.min)?\.js' },
+  { search = "script", regex = 'react(?:-dom)?@(\d+\.\d+\.\d+)', version = 1 },
+]
+
+[[plugin]]
+name = "Vue.js"
+description = "Progressive JavaScript framework"
+website = "https://vuejs.org"
+matches = [
+  { regex = 'data-v-[0-9a-f]{8}\b', certainty = 75 },
+  { search = "script", regex = '(?i)vue(?:\.global|\.runtime)?(?:\.prod|\.min)?\.js' },
+  { search = "script", regex = 'vue@(\d+\.\d+\.\d+)', version = 1 },
+  { regex = 'data-server-rendered="true"', certainty = 75 },
+]
+
+[[plugin]]
+name = "Angular"
+description = "TypeScript framework by Google"
+website = "https://angular.dev"
+matches = [ { regex = 'ng-version="([\d.]+)"', version = 1 }, { regex = '<app-root[\s>]', certainty = 75 } ]
+
+[[plugin]]
+name = "AngularJS"
+description = "Legacy Angular 1.x framework"
+matches = [ { regex = '\bng-app(?:=|\s|>)' }, { search = "script", regex = '(?i)angular(?:\.min)?\.js' }, { search = "script", regex = '/angularjs/(\d+\.\d+\.\d+)/', version = 1 } ]
+
+[[plugin]]
+name = "Svelte"
+description = "Compiled UI framework"
+matches = [ { regex = 'class="[^"]*\bsvelte-[a-z0-9]{5,8}\b', certainty = 75 } ]
+
+[[plugin]]
+name = "Alpine.js"
+description = "Lightweight reactive framework"
+matches = [ { regex = '\sx-data(?:=|\s|>)' , certainty = 75 }, { search = "script", regex = 'alpinejs(?:@(\d+\.\d+\.\d+))?', version = 1 } ]
+
+[[plugin]]
+name = "htmx"
+description = "HTML-driven AJAX library"
+matches = [ { regex = '\shx-(?:get|post|put|delete|patch)=' }, { search = "script", regex = 'htmx(?:\.org@(\d+\.\d+\.\d+))?(?:\.min)?\.js', version = 1 } ]
+
+[[plugin]]
+name = "Ember.js"
+description = "JavaScript framework"
+matches = [ { regex = 'class="[^"]*ember-application' }, { search = "script", regex = '(?i)ember(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Backbone.js"
+description = "JavaScript MVC library"
+matches = [ { search = "script", regex = '(?i)backbone(?:-min|\.min)?\.js' } ]
+
+[[plugin]]
+name = "Lodash"
+description = "JavaScript utility library"
+matches = [ { search = "script", regex = '(?i)lodash(?:\.min)?\.js' }, { search = "script", regex = 'lodash(?:\.js)?@(\d+\.\d+\.\d+)', version = 1 } ]
+
+[[plugin]]
+name = "Underscore.js"
+description = "JavaScript utility library"
+matches = [ { search = "script", regex = '(?i)underscore(?:-min|\.min)?\.js' } ]
+
+[[plugin]]
+name = "Moment.js"
+description = "Date library"
+matches = [ { search = "script", regex = '(?i)(?:^|/)moment(?:-with-locales)?(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Modernizr"
+description = "Browser feature detection"
+matches = [ { search = "script", regex = '(?i)modernizr' } ]
+
+[[plugin]]
+name = "RequireJS"
+description = "JavaScript module loader"
+matches = [ { search = "script", regex = '(?i)(?:^|/)require(?:\.min)?\.js' }, { regex = 'data-main="[^"]+"\s[^>]*require', certainty = 75 } ]
+
+[[plugin]]
+name = "Vite"
+description = "Front-end build tool (dev server exposed)"
+matches = [ { search = "script", regex = '/@vite/client' } ]
+
+[[plugin]]
+name = "core-js"
+description = "JavaScript polyfills"
+matches = [ { search = "script", regex = 'core-js(?:-bundle)?@(\d+\.\d+\.\d+)', version = 1 } ]
+
+[[plugin]]
+name = "Polyfill.io"
+description = "Polyfill CDN (compromised in 2024; should be removed)"
+matches = [ { search = "script", regex = 'polyfill\.io/' } ]
+
+[[plugin]]
+name = "Font-Awesome"
+description = "Icon toolkit"
+website = "https://fontawesome.com"
+matches = [ { regex = '(?i)font-?awesome(?:[./-]|@)(\d+\.\d+\.\d+)?', version = 1 }, { regex = 'kit\.fontawesome\.com' } ]
+
+[[plugin]]
+name = "Google-Fonts"
+description = "Google's web font service"
+matches = [ { regex = 'fonts\.googleapis\.com' } ]
+
+[[plugin]]
+name = "Swiper"
+description = "Touch slider"
+matches = [ { regex = '(?i)swiper(?:-bundle)?(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Slick"
+description = "jQuery carousel"
+matches = [ { search = "script", regex = '(?i)slick(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "GSAP"
+description = "GreenSock animation platform"
+matches = [ { search = "script", regex = '(?i)gsap(?:@(\d+\.\d+\.\d+))?(?:/dist)?/?(?:gsap)?(?:\.min)?\.js|TweenMax(?:\.min)?\.js', version = 1 } ]
+
+[[plugin]]
+name = "Three.js"
+description = "3D graphics library"
+matches = [ { search = "script", regex = '(?i)(?:^|/)three(?:\.module)?(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Chart.js"
+description = "Charting library"
+matches = [ { search = "script", regex = '(?i)(?:^|/)chart(?:\.umd)?(?:\.min)?\.js|chart\.js@' } ]
+
+[[plugin]]
+name = "D3"
+description = "Data visualization library"
+matches = [ { search = "script", regex = '(?i)\bd3(?:\.v\d)?(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Prism"
+description = "Syntax highlighter"
+matches = [ { search = "script", regex = '(?i)(?:^|/)prism(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "highlight.js"
+description = "Syntax highlighter"
+matches = [ { search = "script", regex = '(?i)(?:^|/)highlight(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "MathJax"
+description = "Math rendering"
+matches = [ { search = "script", regex = '(?i)mathjax' } ]
+
+[[plugin]]
+name = "Socket.io"
+description = "Realtime client library"
+matches = [ { search = "script", regex = 'socket\.io(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "cdnjs"
+description = "Cloudflare's JavaScript library CDN"
+matches = [ { search = "script", regex = 'cdnjs\.cloudflare\.com' } ]
+
+[[plugin]]
+name = "jsDelivr"
+description = "Open source CDN"
+matches = [ { search = "script", regex = 'cdn\.jsdelivr\.net' } ]
+
+[[plugin]]
+name = "unpkg"
+description = "npm package CDN"
+matches = [ { search = "script", regex = 'unpkg\.com' } ]
+
+[[plugin]]
+name = "jQuery-Migrate"
+description = "jQuery compatibility layer"
+matches = [ { search = "script", regex = '(?i)jquery-migrate(?:-(\d+\.\d+\.\d+))?(?:\.min)?\.js(?:\?ver=([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Tailwind-CSS"
+description = "Utility-first CSS framework"
+matches = [ { search = "script", regex = 'cdn\.tailwindcss\.com' }, { regex = '(?i)tailwind(?:css)?(?:@([\d.]+))?(?:/dist/tailwind)?(?:\.min)?\.css', version = 1 }, { regex = '--tw-(?:ring|shadow|translate)', certainty = 75 } ]
+
+[[plugin]]
+name = "Bulma"
+description = "CSS framework"
+matches = [ { regex = '(?i)bulma(?:@([\d.]+))?(?:/css/bulma)?(?:\.min)?\.css', version = 1 } ]
+
+[[plugin]]
+name = "Foundation"
+description = "Zurb front-end framework"
+matches = [ { regex = '(?i)/foundation(?:\.min)?\.(?:css|js)\b' }, { regex = 'foundation-sites@([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Materialize"
+description = "Material design CSS framework"
+matches = [ { regex = '(?i)materialize(?:\.min)?\.(?:css|js)' } ]
+
+[[plugin]]
+name = "Material-UI"
+description = "React component library (MUI)"
+matches = [ { regex = 'class="[^"]*\bMui[A-Z][A-Za-z]+-root' } ]
+
+[[plugin]]
+name = "Semantic-UI"
+description = "CSS framework"
+matches = [ { regex = '(?i)semantic(?:-ui)?(?:\.min)?\.(?:css|js)' } ]
+
+[[plugin]]
+name = "UIkit"
+description = "Front-end framework"
+matches = [ { regex = '(?i)/uikit(?:-icons)?(?:\.min)?\.(?:css|js)\b' }, { regex = 'uikit@([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Animate.css"
+description = "CSS animation library"
+matches = [ { regex = '(?i)animate(?:\.min)?\.css' } ]
+
+[[plugin]]
+name = "AOS"
+description = "Animate on scroll library"
+matches = [ { regex = '\sdata-aos="' }, { regex = '(?i)/aos(?:@[\d.]+)?/dist/aos\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Lottie"
+description = "After Effects animation player"
+matches = [ { regex = '<lottie-player|<dotlottie-player|lottie(?:-web)?(?:\.min)?\.js|lottie_svg\.min\.js' } ]
+
+[[plugin]]
+name = "Popper"
+description = "Tooltip positioning engine"
+matches = [ { search = "script", regex = '(?i)popper(?:\.min)?\.js|@popperjs/core' } ]
+
+[[plugin]]
+name = "Axios"
+description = "HTTP client"
+matches = [ { search = "script", regex = '(?i)axios(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Select2"
+description = "jQuery select box replacement"
+matches = [ { regex = '(?i)select2(?:\.full)?(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "DataTables"
+description = "jQuery table plugin"
+matches = [ { regex = '(?i)(?:jquery\.)?dataTables(?:\.bootstrap\d?)?(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Fancybox"
+description = "Lightbox library"
+matches = [ { regex = '(?i)fancybox(?:\.umd)?(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Lightbox"
+description = "Image overlay script"
+matches = [ { search = "script", regex = '(?i)(?:^|/)lightbox(?:-plus-jquery)?(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Owl-Carousel"
+description = "jQuery carousel"
+matches = [ { regex = '(?i)owl\.carousel(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Isotope"
+description = "Filterable layout library"
+matches = [ { search = "script", regex = '(?i)isotope\.pkgd(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Masonry"
+description = "Grid layout library"
+matches = [ { search = "script", regex = '(?i)masonry\.pkgd(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Flickity"
+description = "Touch carousel"
+matches = [ { regex = '(?i)flickity\.pkgd(?:\.min)?\.js|flickity(?:\.min)?\.css' } ]
+
+[[plugin]]
+name = "Splide"
+description = "Slider library"
+matches = [ { regex = '(?i)splide(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Zepto"
+description = "Lightweight jQuery-compatible library"
+matches = [ { search = "script", regex = '(?i)zepto(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "MooTools"
+description = "Legacy JavaScript framework"
+matches = [ { search = "script", regex = '(?i)mootools' } ]
+
+[[plugin]]
+name = "Prototype"
+description = "Legacy JavaScript framework"
+matches = [ { search = "script", regex = '(?i)(?:^|/)prototype(?:-[\d.]+)?\.js' } ]
+
+[[plugin]]
+name = "script.aculo.us"
+description = "Legacy effects library for Prototype"
+matches = [ { search = "script", regex = '(?i)scriptaculous\.js' } ]
+
+[[plugin]]
+name = "Dojo"
+description = "JavaScript toolkit"
+matches = [ { search = "script", regex = '(?i)(?:^|/)dojo(?:\.xd)?\.js' } ]
+
+[[plugin]]
+name = "Knockout"
+description = "MVVM JavaScript library"
+matches = [ { search = "script", regex = '(?i)knockout(?:-([\d.]+))?(?:\.min|\.debug)?\.js', version = 1 } ]
+
+[[plugin]]
+name = "Handlebars"
+description = "Templating library"
+matches = [ { search = "script", regex = '(?i)handlebars(?:\.runtime)?(?:-v?([\d.]+))?(?:\.min)?\.js', version = 1 } ]
+
+[[plugin]]
+name = "Preact"
+description = "Lightweight React alternative"
+matches = [ { search = "script", regex = '(?i)preact(?:@([\d.]+))?' , version = 1 } ]
+
+[[plugin]]
+name = "Lit"
+description = "Web components library"
+matches = [ { search = "script", regex = '(?i)(?:^|/)lit(?:-html|-element)?(?:@([\d.]+))?(?:/|\.js)', version = 1, certainty = 75 } ]
+
+[[plugin]]
+name = "Day.js"
+description = "Date library"
+matches = [ { search = "script", regex = '(?i)dayjs(?:@[\d.]+)?(?:/dayjs)?(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Clipboard.js"
+description = "Copy-to-clipboard library"
+matches = [ { search = "script", regex = '(?i)clipboard(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "TinyMCE"
+description = "Rich text editor"
+matches = [ { search = "script", regex = '(?i)tinymce(?:\.min)?\.js|tiny\.cloud' } ]
+
+[[plugin]]
+name = "CKEditor"
+description = "Rich text editor"
+matches = [ { search = "script", regex = '(?i)ckeditor' } ]
+
+[[plugin]]
+name = "Quill"
+description = "Rich text editor"
+matches = [ { regex = '(?i)quill(?:\.min)?\.js|quill\.(?:snow|bubble|core)\.css' } ]
+
+[[plugin]]
+name = "CodeMirror"
+description = "Code editor component"
+matches = [ { regex = '(?i)codemirror(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "Monaco-Editor"
+description = "VS Code's editor component"
+matches = [ { regex = 'monaco-editor' } ]
+
+[[plugin]]
+name = "Ace"
+description = "Code editor component"
+matches = [ { search = "script", regex = '(?i)ace-builds|(?:^|/)ace\.js' } ]
+
+[[plugin]]
+name = "PDF.js"
+description = "Mozilla PDF renderer"
+matches = [ { search = "script", regex = '(?i)(?:^|/)pdf(?:\.min)?\.m?js|pdfjs-dist' } ]
+
+[[plugin]]
+name = "Highcharts"
+description = "Charting library"
+matches = [ { search = "script", regex = '(?i)highcharts|code\.highcharts\.com' } ]
+
+[[plugin]]
+name = "ECharts"
+description = "Apache charting library"
+matches = [ { search = "script", regex = '(?i)echarts(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Plotly"
+description = "Charting library"
+matches = [ { search = "script", regex = '(?i)plotly(?:-[\d.]+|-latest)?(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Leaflet"
+description = "Interactive maps library"
+matches = [ { regex = '(?i)leaflet(?:@([\d.]+))?(?:/dist/leaflet)?(?:-src)?\.(?:js|css)', version = 1 } ]
+
+[[plugin]]
+name = "Mapbox-GL"
+description = "Vector maps library"
+matches = [ { regex = 'api\.mapbox\.com/mapbox-gl-js/v([\d.]+)', version = 1 }, { regex = 'mapbox-gl(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "PixiJS"
+description = "2D WebGL renderer"
+matches = [ { search = "script", regex = '(?i)(?:^|/)pixi(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Video.js"
+description = "HTML5 video player"
+matches = [ { regex = '(?i)/video(?:-js)?(?:\.min)?\.(?:js|css)\b' }, { regex = 'class="[^"]*\bvideo-js\b' } ]
+
+[[plugin]]
+name = "Plyr"
+description = "Media player"
+matches = [ { regex = '(?i)plyr(?:\.polyfilled)?(?:\.min)?\.(?:js|css)' } ]
+
+[[plugin]]
+name = "JW-Player"
+description = "Video player"
+matches = [ { regex = 'cdn\.jwplayer\.com|jwplayer(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Workbox"
+description = "Service worker library"
+matches = [ { regex = 'workbox-(?:sw|window)' } ]
+
+[[plugin]]
+name = "Firebase-SDK"
+description = "Google Firebase client SDK"
+matches = [ { regex = 'gstatic\.com/firebasejs/([\d.]+)/', version = 1 } ]
+
+[[plugin]]
+name = "Cloudinary"
+description = "Image and video CDN"
+matches = [ { regex = 'res\.cloudinary\.com/([\w-]+)/', account = 1 } ]
+
+[[plugin]]
+name = "imgix"
+description = "Image processing CDN"
+matches = [ { regex = '[\w-]+\.imgix\.net' } ]

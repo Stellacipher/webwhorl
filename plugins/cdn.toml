@@ -1,0 +1,75 @@
+category = "cdn"
+
+[[plugin]]
+name = "Cloudflare"
+description = "CDN, DNS and DDoS protection"
+website = "https://www.cloudflare.com"
+matches = [
+  { search = "header:server", regex = '(?i)^cloudflare' },
+  { search = "header:cf-ray", regex = '-([A-Z]{3})$', string = 1 },
+  { search = "cookie", regex = '^(?:__cf_bm|__cflb|cf_clearance)=' },
+]
+
+[[plugin]]
+name = "Akamai"
+description = "Content delivery network"
+website = "https://www.akamai.com"
+matches = [
+  { search = "header:server", regex = '^AkamaiGHost|^AkamaiNetStorage' },
+  { search = "header:x-akamai-transformed", regex = '.' },
+  { search = "cookie", regex = '^(?:ak_bmsc|bm_sv|_abck)=' },
+]
+
+[[plugin]]
+name = "Fastly"
+description = "Edge cloud platform"
+website = "https://www.fastly.com"
+matches = [
+  { search = "header:x-served-by", regex = '^cache-[a-z0-9-]+', certainty = 75 },
+  { search = "header:x-fastly-request-id", regex = '.' },
+  { search = "header:fastly-debug-digest", regex = '.' },
+]
+
+[[plugin]]
+name = "Amazon-CloudFront"
+description = "AWS content delivery network"
+matches = [
+  { search = "header:x-amz-cf-id", regex = '.' },
+  { search = "header:x-amz-cf-pop", regex = '^([A-Z]{3})', string = 1 },
+  { search = "header:via", regex = '\(CloudFront\)' },
+]
+
+[[plugin]]
+name = "Azure-Front-Door"
+description = "Microsoft Azure CDN"
+matches = [ { search = "header:x-azure-ref", regex = '.' }, { search = "header:x-msedge-ref", regex = '.' } ]
+
+[[plugin]]
+name = "Google-Cloud-CDN"
+description = "Google Cloud load balancer / CDN"
+matches = [ { search = "header:via", regex = '1\.1 google' } ]
+
+[[plugin]]
+name = "BunnyCDN"
+description = "Content delivery network"
+matches = [ { search = "header:server", regex = '^BunnyCDN' }, { search = "header:cdn-pullzone", regex = '.' } ]
+
+[[plugin]]
+name = "KeyCDN"
+description = "Content delivery network"
+matches = [ { search = "header:server", regex = '^keycdn-engine' } ]
+
+[[plugin]]
+name = "StackPath"
+description = "Edge services"
+matches = [ { search = "header:x-hw", regex = '.' , certainty = 75 }, { search = "header:server", regex = '^NetDNA' } ]
+
+[[plugin]]
+name = "Edgio"
+description = "Edge platform (formerly Limelight/EdgeCast)"
+matches = [ { search = "header:server", regex = '^ECAcc|^ECS ' } ]
+
+[[plugin]]
+name = "Gcore"
+description = "CDN and edge cloud"
+matches = [ { search = "header:x-id-fe", regex = '.', certainty = 75 }, { search = "header:server", regex = '^gcore' } ]

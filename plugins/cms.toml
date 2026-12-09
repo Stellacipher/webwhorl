@@ -1,0 +1,385 @@
+category = "cms"
+
+[[plugin]]
+name = "WordPress"
+description = "The most widely used CMS"
+website = "https://wordpress.org"
+matches = [
+  { search = "meta:generator", regex = '^WordPress(?: ([\d.]+))?', version = 1 },
+  { regex = '/wp-content/(?:themes|plugins|uploads)/' },
+  { regex = '/wp-includes/' },
+  { search = "header:link", regex = 'rel="https://api\.w\.org/"' },
+  { search = "header:x-pingback", regex = '/xmlrpc\.php' },
+  { regex = '/wp-content/themes/([\w-]+)/', module = 1, all = true },
+  { url = "/wp-login.php", regex = '(?:id|name)="wp-submit"' },
+  { url = "/readme.html", regex = '<br />\s*[Vv]ersion ([\d.]+)', version = 1 },
+  { url = "/feed/", regex = '<generator>https?://wordpress\.org/\?v=([\d.]+)</generator>', version = 1 },
+]
+
+[[plugin]]
+name = "Joomla"
+description = "PHP content management system"
+website = "https://www.joomla.org"
+matches = [
+  { search = "meta:generator", regex = '^Joomla!?(?: ([\d.]+))?', version = 1 },
+  { regex = '/media/(?:jui|system)/js/' , certainty = 75 },
+  { regex = '/components/com_[a-z]+/', certainty = 75 },
+  { url = "/administrator/manifests/files/joomla.xml", regex = '<version>([\d.]+)</version>', version = 1 },
+  { url = "/administrator/", regex = 'mod-login-username|form-login-username|Joomla' },
+]
+
+[[plugin]]
+name = "Drupal"
+description = "PHP content management system"
+website = "https://www.drupal.org"
+matches = [
+  { search = "meta:generator", regex = '^Drupal(?: ([\d.]+))?', version = 1 },
+  { search = "header:x-generator", regex = '^Drupal(?: ([\d.]+))?', version = 1 },
+  { search = "header:x-drupal-cache", regex = '.' },
+  { search = "header:x-drupal-dynamic-cache", regex = '.' },
+  { regex = 'Drupal\.settings|drupalSettings', certainty = 75 },
+  { regex = '/sites/(?:default|all)/(?:files|themes|modules)/', certainty = 75 },
+  { url = "/CHANGELOG.txt", regex = '^\s*Drupal ([\d.]+)', version = 1 },
+  { url = "/core/CHANGELOG.txt", regex = '^\s*Drupal ([\d.]+)', version = 1 },
+]
+
+[[plugin]]
+name = "Ghost"
+description = "Node.js publishing platform"
+website = "https://ghost.org"
+matches = [ { search = "meta:generator", regex = '^Ghost(?: ([\d.]+))?', version = 1 }, { search = "header:x-ghost-cache-status", regex = '.' } ]
+
+[[plugin]]
+name = "TYPO3"
+description = "Enterprise PHP CMS"
+website = "https://typo3.org"
+matches = [ { search = "meta:generator", regex = '^TYPO3(?: ([\d.]+))?', version = 1 }, { regex = '/typo3(?:conf|temp)/', certainty = 75 } ]
+
+[[plugin]]
+name = "MediaWiki"
+description = "Wiki software behind Wikipedia"
+website = "https://www.mediawiki.org"
+matches = [
+  { search = "meta:generator", regex = '^MediaWiki ([\d.]+\S*)', version = 1 },
+  { regex = 'poweredby_mediawiki' },
+]
+
+[[plugin]]
+name = "Concrete-CMS"
+description = "PHP content management system (formerly concrete5)"
+matches = [ { search = "meta:generator", regex = '^(?:concrete5|Concrete CMS)(?: - ([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Umbraco"
+description = ".NET content management system"
+matches = [ { regex = '/umbraco/', certainty = 75 }, { search = "header:x-umbraco-version", regex = '^(.+)$', version = 1 } ]
+
+[[plugin]]
+name = "Sitecore"
+description = ".NET enterprise CMS"
+matches = [ { search = "cookie", regex = '^SC_ANALYTICS_GLOBAL_COOKIE=' }, { regex = '/-/media/', certainty = 25 } ]
+
+[[plugin]]
+name = "Adobe-Experience-Manager"
+description = "Adobe enterprise CMS (AEM)"
+matches = [ { regex = '/etc\.clientlibs/' }, { regex = '/content/dam/', certainty = 75 } ]
+
+[[plugin]]
+name = "Contentful"
+description = "Headless CMS"
+matches = [ { regex = '(?:images|assets)\.ctfassets\.net' } ]
+
+[[plugin]]
+name = "Sanity"
+description = "Headless CMS"
+matches = [ { regex = 'cdn\.sanity\.io' } ]
+
+[[plugin]]
+name = "Strapi"
+description = "Headless Node.js CMS"
+matches = [ { search = "header:x-powered-by", regex = '^Strapi' } ]
+
+[[plugin]]
+name = "Craft-CMS"
+description = "PHP content management system"
+matches = [ { search = "header:x-powered-by", regex = '^Craft CMS' }, { search = "cookie", regex = '^CraftSessionId=' } ]
+
+[[plugin]]
+name = "Squarespace"
+description = "Hosted website builder"
+website = "https://www.squarespace.com"
+matches = [ { regex = 'static1\.squarespace\.com' }, { search = "header:server", regex = '^Squarespace' } ]
+
+[[plugin]]
+name = "Wix"
+description = "Hosted website builder"
+website = "https://www.wix.com"
+matches = [
+  { search = "header:x-wix-request-id", regex = '.' },
+  { regex = 'static\.(?:parastorage|wixstatic)\.com' },
+  { search = "meta:generator", regex = '^Wix\.com' },
+  { search = "header:x-meta-site-is-wix-site", regex = '.' },
+  { search = "cookie", regex = '^_wix[A-Za-z0-9]*=' },
+  { search = "url", regex = '^https?://([\w-]+)\.wixsite\.com/', account = 1 },
+]
+
+[[plugin]]
+name = "Webflow"
+description = "Hosted website builder"
+website = "https://webflow.com"
+matches = [ { search = "meta:generator", regex = '^Webflow' }, { regex = 'data-wf-(?:site|page)=' } ]
+
+[[plugin]]
+name = "Weebly"
+description = "Hosted website builder"
+matches = [ { regex = 'editmysite\.com' } ]
+
+[[plugin]]
+name = "Blogger"
+description = "Google's blogging platform"
+matches = [ { search = "meta:generator", regex = '^Blogger$' }, { regex = 'www\.blogger\.com/static/' } ]
+
+[[plugin]]
+name = "Tumblr"
+description = "Blogging platform"
+matches = [ { regex = 'assets\.tumblr\.com' } ]
+
+[[plugin]]
+name = "Medium"
+description = "Publishing platform"
+matches = [ { regex = 'cdn-static-1\.medium\.com|miro\.medium\.com' } ]
+
+[[plugin]]
+name = "Discourse"
+description = "Discussion forum software"
+website = "https://www.discourse.org"
+matches = [ { search = "meta:generator", regex = '^Discourse(?: ([\d.]+\S*))?', version = 1 } ]
+
+[[plugin]]
+name = "phpBB"
+description = "PHP bulletin board"
+website = "https://www.phpbb.com"
+matches = [ { search = "cookie", regex = '^phpbb\d*_' }, { regex = 'Powered by <a[^>]*>phpBB</a>' } ]
+
+[[plugin]]
+name = "vBulletin"
+description = "Forum software"
+matches = [ { search = "meta:generator", regex = '^vBulletin(?: ([\d.]+))?', version = 1 }, { search = "cookie", regex = '^bb_?lastvisit=' } ]
+
+[[plugin]]
+name = "XenForo"
+description = "Forum software"
+matches = [ { search = "cookie", regex = '^xf_' }, { regex = 'Forum software by XenForo', certainty = 100 } ]
+
+[[plugin]]
+name = "Moodle"
+description = "Learning management system"
+website = "https://moodle.org"
+matches = [ { search = "cookie", regex = '^MoodleSession' }, { regex = 'M\.cfg = \{' , certainty = 75 } ]
+
+[[plugin]]
+name = "DokuWiki"
+description = "File-based wiki"
+matches = [ { search = "meta:generator", regex = '^DokuWiki' }, { search = "cookie", regex = '^DokuWiki=' } ]
+
+[[plugin]]
+name = "Plone"
+description = "Python CMS"
+matches = [ { search = "meta:generator", regex = '^Plone' } ]
+
+[[plugin]]
+name = "Elementor"
+description = "WordPress page builder"
+matches = [ { search = "meta:generator", regex = '^Elementor ([\d.]+)', version = 1 }, { regex = 'elementor-kit-\d+|/plugins/elementor/' } ]
+
+[[plugin]]
+name = "Yoast-SEO"
+description = "WordPress SEO plugin"
+matches = [ { regex = 'yoast-schema-graph' }, { regex = 'This site is optimized with the Yoast SEO(?: Premium)? plugin v([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Divi"
+description = "WordPress theme and page builder"
+matches = [ { regex = '/themes/Divi/' }, { search = "meta:generator", regex = '^Divi v\.([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Liferay"
+description = "Java enterprise portal"
+matches = [ { search = "header:liferay-portal", regex = '^(.+)$', string = 1 }, { regex = 'Liferay\.(?:AUI|Portlet|ThemeDisplay)' } ]
+
+[[plugin]]
+name = "DNN"
+description = "DotNetNuke .NET CMS"
+matches = [ { search = "cookie", regex = '^(?:\.DOTNETNUKE|dnn_IsMobile)=' }, { search = "meta:generator", regex = '^DotNetNuke' }, { regex = 'id="dnn_', certainty = 75 } ]
+
+[[plugin]]
+name = "Kentico"
+description = ".NET CMS"
+matches = [ { search = "cookie", regex = '^(?:CMSPreferredCulture|CMSCsrfCookie|CMSCurrentTheme)=' }, { search = "meta:generator", regex = '^Kentico' } ]
+
+[[plugin]]
+name = "Bitrix"
+description = "1C-Bitrix CMS"
+matches = [ { search = "header:x-powered-cms", regex = 'Bitrix' }, { search = "cookie", regex = '^BITRIX_SM_' }, { regex = '/bitrix/(?:js|templates|cache)/' } ]
+
+[[plugin]]
+name = "SilverStripe"
+description = "PHP CMS"
+matches = [ { search = "meta:generator", regex = '^SilverStripe' } ]
+
+[[plugin]]
+name = "Grav"
+description = "Flat-file PHP CMS"
+matches = [ { search = "meta:generator", regex = '^GravCMS' } ]
+
+[[plugin]]
+name = "October-CMS"
+description = "Laravel-based CMS"
+matches = [ { search = "cookie", regex = '^october_session=' } ]
+
+[[plugin]]
+name = "ExpressionEngine"
+description = "PHP CMS"
+matches = [ { search = "cookie", regex = '^exp_(?:last_visit|last_activity|tracker|csrf_token)=' } ]
+
+[[plugin]]
+name = "Movable-Type"
+description = "Blogging platform"
+matches = [ { search = "meta:generator", regex = '^Movable Type(?: (?:Pro )?([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Textpattern"
+description = "PHP CMS"
+matches = [ { search = "meta:generator", regex = '^Textpattern' } ]
+
+[[plugin]]
+name = "Serendipity"
+description = "PHP blog engine"
+matches = [ { search = "meta:generator", regex = '^Serendipity(?: v\.?([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Framer"
+description = "Hosted website builder"
+matches = [ { search = "meta:generator", regex = '^Framer' }, { regex = 'framerusercontent\.com' } ]
+
+[[plugin]]
+name = "GoDaddy-Website-Builder"
+description = "Hosted website builder"
+matches = [ { search = "meta:generator", regex = 'Go ?Daddy Website Builder' }, { regex = 'img1\.wsimg\.com', certainty = 75 } ]
+
+[[plugin]]
+name = "Jimdo"
+description = "Hosted website builder"
+matches = [ { regex = 'assets\.jimstatic\.com' } ]
+
+[[plugin]]
+name = "Duda"
+description = "Hosted website builder"
+matches = [ { regex = 'irp\.cdn-website\.com|lirp\.cdn-website\.com' } ]
+
+[[plugin]]
+name = "Substack"
+description = "Newsletter platform"
+matches = [ { regex = 'substackcdn\.com' } ]
+
+[[plugin]]
+name = "WordPress.com"
+description = "Hosted WordPress"
+matches = [ { search = "header:x-powered-by", regex = 'WordPress VIP' , string = "VIP" }, { regex = 's[0-2]\.wp\.com/', certainty = 75 } ]
+
+[[plugin]]
+name = "HubSpot-CMS"
+description = "HubSpot content hub"
+matches = [ { search = "meta:generator", regex = '^HubSpot' }, { search = "header:x-hs-hub-id", regex = '^(\d+)$', account = 1 } ]
+
+[[plugin]]
+name = "Redmine"
+description = "Project management and issue tracker"
+category = "apps"
+matches = [ { search = "cookie", regex = '^_redmine_session=' }, { regex = 'Powered by <a href="https?://www\.redmine\.org/">Redmine</a>' } ]
+
+[[plugin]]
+name = "MantisBT"
+description = "Bug tracker"
+category = "apps"
+matches = [ { search = "cookie", regex = '^MANTIS_' }, { search = "title", regex = 'MantisBT' } ]
+
+[[plugin]]
+name = "WPML"
+description = "WordPress multilingual plugin"
+matches = [ { search = "meta:generator", regex = '^WPML ver:([\d.]+)', version = 1 }, { regex = '/plugins/sitepress-multilingual-cms/' } ]
+
+[[plugin]]
+name = "Contact-Form-7"
+description = "WordPress form plugin"
+matches = [ { regex = '/plugins/contact-form-7/(?:[^"?]+\?ver=([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "WP-Rocket"
+description = "WordPress caching plugin"
+matches = [ { regex = 'This website is like a Rocket|data-rocket-' }, { search = "header:x-rocket-nginx-serving-static", regex = '.' } ]
+
+[[plugin]]
+name = "W3-Total-Cache"
+description = "WordPress caching plugin"
+matches = [ { regex = 'Performance optimized by W3 Total Cache' }, { search = "header:x-powered-by", regex = 'W3 Total Cache(?:/([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Jetpack"
+description = "WordPress features plugin"
+matches = [ { regex = '/plugins/jetpack/' }, { regex = 'stats\.wp\.com/e-\d+\.js', certainty = 75 } ]
+
+[[plugin]]
+name = "Gutenberg"
+description = "WordPress block editor content"
+matches = [ { regex = 'class="[^"]*\bwp-block-[a-z]' } ]
+
+[[plugin]]
+name = "Optimizely-CMS"
+description = "Optimizely Content Management System (formerly Episerver CMS)"
+website = "https://www.optimizely.com/products/content-management/"
+matches = [
+  { regex = '/(?:globalassets|contentassets)/', certainty = 75 },
+  { search = "cookie", regex = '^EPi(?::|%3A)(?:NumberOfVisits|StateMarker)=' },
+  { search = "cookie", regex = '^\.?EPiServer' },
+  { regex = '\sdata-epi-(?:property-name|edit|block-id|content-id|type)=', certainty = 75 },
+  { regex = '/EPiServer/(?:CMS|Shell|EPiServer\.Cms)', certainty = 75 },
+  { search = "meta:generator", regex = '(?i)^(?:EPiServer|Optimizely)(?: CMS)?(?: ([\d.]+))?', version = 1 },
+  { search = "header:x-powered-by", regex = '(?i)EPiServer' },
+  { url = "/episerver/cms", search = "header:location", regex = '(?i)/util/login' },
+  { url = "/util/login", status = 200, regex = '(?i)EPiServer|epi-login' },
+  { regex = '(app-[a-z0-9]+)\.cms\.optimizely\.com', account = 1, string = "SaaS" },
+  { search = "headers", regex = '(app-[a-z0-9]+)\.cms\.optimizely\.com', account = 1, string = "SaaS" },
+  { regex = 'cg\.optimizely\.com/content/', string = "Graph" },
+]
+
+[[plugin]]
+name = "Optimizely-Content-Marketing-Platform"
+description = "Optimizely CMP and its digital asset library (formerly Welcome / NewsCred)"
+website = "https://www.optimizely.com/products/content-marketing-platform/"
+matches = [
+  { regex = 'images\d*\.cmp\.optimizely\.com' },
+  { regex = '([a-z0-9]+)\.files\.cmp\.optimizely\.com', account = 1 },
+  { search = "headers", regex = '\.cmp\.optimizely\.com', certainty = 75 },
+  { regex = 'welcomesoftware\.com', certainty = 75 },
+]
+
+[[plugin]]
+name = "Optimizely-Forms"
+description = "Optimizely Forms (formerly Episerver Forms)"
+website = "https://docs.developers.optimizely.com/content-management-system/docs/forms"
+matches = [
+  { regex = 'EPiServer\.Forms' },
+  { regex = 'class="[^"]*\bEPiServerForms\b' },
+  { search = "cookie", regex = '^\.EPiForm_(?:BID|VisitorIdentifier)' },
+]
+
+[[plugin]]
+name = "Optimizely-Search-Navigation"
+description = "Optimizely Search & Navigation (formerly Episerver Find)"
+website = "https://www.optimizely.com/products/search-and-navigation/"
+matches = [
+  { regex = '/find_v2/' },
+  { regex = 'EPiServer\.Find', certainty = 75 },
+  { regex = '\.find\.episerver\.net|\.find\.optimizely\.com', certainty = 75 },
+]

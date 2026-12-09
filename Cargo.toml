@@ -1,0 +1,21 @@
+[package]
+name = "webwhorl"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+encoding_rs = "0.8.44"
+futures = "0.3.34"
+ipnet = "2.12.3"
+maxminddb = { version = "0.33.0", features = ["mmap"] }
+md-5 = "0.11.0"
+regex = "1.13.2"
+reqwest = { version = "0.13.5", features = ["gzip", "brotli", "deflate", "zstd", "cookies", "socks"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+terminal_size = "0.4.4"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time", "fs"] }
+toml = "1.2.3"
+url = "2.5.9"

@@ -1,0 +1,83 @@
+# General facts about a page. These show as labelled rows above the
+# technology list in pretty output.
+category = "info"
+
+[[plugin]]
+name = "Title"
+label = "Title"
+description = "The page title"
+matches = [ { search = "title", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "HTTPServer"
+label = "Server"
+description = "The Server response header"
+matches = [ { search = "header:server", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "X-Powered-By"
+label = "Powered by"
+description = "The X-Powered-By response header"
+matches = [ { search = "header:x-powered-by", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "MetaGenerator"
+label = "Generator"
+description = "The <meta name=generator> tag"
+matches = [ { search = "meta:generator", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "Cookies"
+label = "Cookies"
+description = "Names of cookies the response sets"
+matches = [ { search = "cookie", regex = '^\s*([^=;\s]+)=', string = 1 } ]
+
+[[plugin]]
+name = "HttpOnly"
+label = "HttpOnly"
+description = "Cookies marked HttpOnly"
+matches = [ { search = "cookie", regex = '(?i)^\s*([^=;\s]+)=.*;\s*httponly', string = 1 } ]
+
+[[plugin]]
+name = "Email"
+label = "Email"
+description = "Email addresses in the page"
+matches = [
+  { regex = '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}', all = true, string = 0, exclude = '(?i)(\.(png|jpe?g|gif|svg|webp|css|js)$|@[0-9]x\.|example\.(com|org)$|@domain\.com$|sentry)' },
+]
+
+[[plugin]]
+name = "Via-Proxy"
+label = "Via"
+description = "The Via header, set by proxies and caches"
+matches = [ { search = "header:via", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "HTML5"
+label = "HTML5"
+description = "The page uses the HTML5 doctype"
+matches = [ { regex = '\A\s*(?i:<!DOCTYPE html>)' } ]
+
+[[plugin]]
+name = "PasswordField"
+label = "Password field"
+description = "The page has a password input"
+matches = [ { regex = '''(?i)<input[^>]+type\s*=\s*["']?password''' } ]
+
+[[plugin]]
+name = "Frame"
+label = "Frames"
+description = "The page uses frames or iframes"
+matches = [ { regex = '(?i)<i?frame\s' } ]
+
+[[plugin]]
+name = "HTTP3"
+label = "HTTP/3"
+description = "Alt-Svc advertises HTTP/3"
+matches = [ { search = "header:alt-svc", regex = 'h3(?:-\d+)?=' } ]
+
+[[plugin]]
+name = "OpenGraph"
+label = "Open Graph"
+description = "Open Graph protocol tags"
+matches = [ { search = "meta:og:type", regex = '^(.+)$', string = 1 } ]

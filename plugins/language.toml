@@ -1,0 +1,63 @@
+category = "language"
+
+[[plugin]]
+name = "PHP"
+description = "PHP language"
+website = "https://www.php.net"
+matches = [
+  { search = "header:x-powered-by", regex = 'PHP(?:/([\d.]+))?', version = 1 },
+  { search = "header:server", regex = 'PHP/([\d.]+)', version = 1 },
+  { search = "cookie", regex = '^PHPSESSID=' },
+  { search = "url", regex = '\.php(?:$|\?)', certainty = 75 },
+]
+
+[[plugin]]
+name = "ASP.NET"
+description = "Microsoft ASP.NET"
+website = "https://dotnet.microsoft.com/apps/aspnet"
+matches = [
+  { search = "header:x-powered-by", regex = '^ASP\.NET' },
+  { search = "header:x-aspnet-version", regex = '^(.+)$', version = 1 },
+  { search = "header:x-aspnetmvc-version", regex = '^(.+)$', module = 1 },
+  { search = "cookie", regex = '^(ASP\.NET_SessionId|\.ASPXAUTH|\.AspNetCore\.)' },
+  { regex = 'name="__VIEWSTATE"' },
+  { search = "url", regex = '\.aspx?(?:$|\?)', certainty = 75 },
+]
+
+[[plugin]]
+name = "Java"
+description = "Java servlet/JSP application"
+matches = [
+  { search = "cookie", regex = '^JSESSIONID=' },
+  { search = "header:x-powered-by", regex = '(?:Servlet|JSP)(?:/([\d.]+))?', module = 0 },
+  { search = "url", regex = '\.(?:jsp|do|action)(?:$|\?|;)', certainty = 75 },
+]
+
+[[plugin]]
+name = "Python"
+description = "Python, as advertised in the Server header"
+matches = [ { search = "header:server", regex = 'Python/([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Perl"
+description = "Perl, as advertised in the Server header"
+matches = [ { search = "header:server", regex = 'Perl/v?([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Ruby"
+description = "Ruby"
+matches = [ { search = "header:server", regex = 'Ruby/([\d.]+)', version = 1 }, { search = "header:x-powered-by", regex = 'mod_rack|mod_rails' } ]
+
+[[plugin]]
+name = "ColdFusion"
+description = "Adobe ColdFusion"
+matches = [
+  { search = "cookie", regex = '^(?:CFID|CFTOKEN)=' },
+  { search = "url", regex = '\.cfml?(?:$|\?)', certainty = 75 },
+  { regex = '/CFIDE/', certainty = 75 },
+]
+
+[[plugin]]
+name = "Node.js"
+description = "Node.js runtime, from framework headers"
+matches = [ { search = "header:x-powered-by", regex = '^(?:Express|Next\.js|Nuxt|Sails|Koa)', certainty = 75 } ]

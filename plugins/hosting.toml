@@ -1,0 +1,168 @@
+category = "hosting"
+
+[[plugin]]
+name = "Vercel"
+description = "Front-end cloud platform"
+website = "https://vercel.com"
+matches = [ { search = "header:server", regex = '^Vercel$' }, { search = "header:x-vercel-id", regex = '.' }, { search = "header:x-vercel-cache", regex = '.' } ]
+
+[[plugin]]
+name = "Netlify"
+description = "Web hosting and serverless platform"
+website = "https://www.netlify.com"
+matches = [ { search = "header:server", regex = '^Netlify$' }, { search = "header:x-nf-request-id", regex = '.' } ]
+
+[[plugin]]
+name = "GitHub-Pages"
+description = "GitHub static hosting"
+matches = [ { search = "header:server", regex = '^GitHub\.com$' } ]
+
+[[plugin]]
+name = "GitLab-Pages"
+description = "GitLab static hosting"
+matches = [ { search = "header:server", regex = '^GitLab Pages' } ]
+
+[[plugin]]
+name = "Cloudflare-Pages"
+description = "Cloudflare static hosting"
+matches = [ { search = "url", regex = '\.pages\.dev/' } ]
+
+[[plugin]]
+name = "Heroku"
+description = "Platform as a service"
+matches = [ { search = "header:via", regex = '(?:^|\s)vegur' }, { search = "url", regex = '\.herokuapp\.com/' } ]
+
+[[plugin]]
+name = "Fly.io"
+description = "Application hosting"
+matches = [ { search = "header:fly-request-id", regex = '.' }, { search = "header:server", regex = '^Fly/' } ]
+
+[[plugin]]
+name = "Render"
+description = "Cloud application hosting"
+matches = [ { search = "header:x-render-origin-server", regex = '.' }, { search = "header:rndr-id", regex = '.' } ]
+
+[[plugin]]
+name = "Railway"
+description = "Application hosting"
+matches = [ { search = "header:x-railway-request-id", regex = '.' }, { search = "header:server", regex = '^railway' } ]
+
+[[plugin]]
+name = "Amazon-S3"
+description = "AWS object storage"
+matches = [ { search = "header:server", regex = '^AmazonS3$' }, { search = "header:x-amz-bucket-region", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "Amazon-ELB"
+description = "AWS Elastic Load Balancing"
+matches = [ { search = "header:server", regex = '^awselb' }, { search = "cookie", regex = '^AWSALB(?:CORS)?=' }, { search = "cookie", regex = '^AWSELB=' } ]
+
+[[plugin]]
+name = "Amazon-API-Gateway"
+description = "AWS API Gateway"
+matches = [ { search = "header:x-amzn-requestid", regex = '.', certainty = 75 }, { search = "header:x-amz-apigw-id", regex = '.' } ]
+
+[[plugin]]
+name = "Azure-App-Service"
+description = "Microsoft Azure web hosting"
+matches = [ { search = "cookie", regex = '^ARRAffinity=' }, { search = "url", regex = '\.azurewebsites\.net/' } ]
+
+[[plugin]]
+name = "Google-Cloud-Storage"
+description = "Google object storage"
+matches = [ { search = "header:x-goog-storage-class", regex = '.' }, { search = "header:x-guploader-uploadid", regex = '.', certainty = 75 } ]
+
+[[plugin]]
+name = "Firebase-Hosting"
+description = "Google Firebase static hosting"
+matches = [ { search = "url", regex = '\.(?:web\.app|firebaseapp\.com)/' } ]
+
+[[plugin]]
+name = "WP-Engine"
+description = "Managed WordPress hosting"
+matches = [ { search = "header:x-powered-by", regex = 'WP Engine' }, { search = "header:wpe-backend", regex = '.' } ]
+
+[[plugin]]
+name = "Kinsta"
+description = "Managed WordPress hosting"
+matches = [ { search = "header:x-kinsta-cache", regex = '.' } ]
+
+[[plugin]]
+name = "Pantheon"
+description = "Drupal and WordPress hosting"
+matches = [ { search = "header:x-pantheon-styx-hostname", regex = '.' } ]
+
+[[plugin]]
+name = "Plesk"
+description = "Hosting control panel"
+matches = [ { search = "header:x-powered-by-plesk", regex = '.' }, { search = "header:x-powered-by", regex = 'PleskLin|PleskWin' }, { search = "cookie", regex = '^PLESKSESSID=' } ]
+
+[[plugin]]
+name = "Acquia"
+description = "Drupal cloud hosting"
+matches = [ { search = "header:x-ah-environment", regex = '^(.+)$', string = 1 } ]
+
+[[plugin]]
+name = "DigitalOcean-App-Platform"
+description = "DigitalOcean PaaS"
+matches = [ { search = "header:x-do-app-origin", regex = '.' }, { search = "url", regex = '\.ondigitalocean\.app/' } ]
+
+[[plugin]]
+name = "DigitalOcean-Spaces"
+description = "DigitalOcean object storage"
+matches = [ { regex = '[\w.-]+\.digitaloceanspaces\.com' } ]
+
+[[plugin]]
+name = "AWS-Amplify"
+description = "AWS front-end hosting"
+matches = [ { search = "url", regex = '\.amplifyapp\.com/' } ]
+
+[[plugin]]
+name = "AWS-Elastic-Beanstalk"
+description = "AWS application platform"
+matches = [ { search = "url", regex = '\.elasticbeanstalk\.com/' } ]
+
+[[plugin]]
+name = "Google-App-Engine"
+description = "Google PaaS"
+matches = [ { search = "url", regex = '\.appspot\.com/' } ]
+
+[[plugin]]
+name = "Google-Cloud-Run"
+description = "Google serverless containers"
+matches = [ { search = "url", regex = '\.run\.app/' } ]
+
+[[plugin]]
+name = "Azure-Static-Web-Apps"
+description = "Microsoft static hosting"
+matches = [ { search = "url", regex = '\.azurestaticapps\.net/' } ]
+
+[[plugin]]
+name = "Replit"
+description = "Online IDE hosting"
+matches = [ { search = "url", regex = '\.(?:repl\.co|replit\.app|replit\.dev)/' } ]
+
+[[plugin]]
+name = "Glitch"
+description = "App hosting"
+matches = [ { search = "url", regex = '\.glitch\.me/' } ]
+
+[[plugin]]
+name = "Neocities"
+description = "Static site hosting"
+matches = [ { search = "url", regex = '\.neocities\.org/' } ]
+
+[[plugin]]
+name = "Surge"
+description = "Static site hosting"
+matches = [ { search = "url", regex = '\.surge\.sh/' } ]
+
+[[plugin]]
+name = "Deno-Deploy"
+description = "Edge JavaScript hosting"
+matches = [ { search = "url", regex = '\.deno\.dev/' }, { search = "header:server", regex = '^deno/' } ]
+
+[[plugin]]
+name = "Cloudflare-Workers"
+description = "Cloudflare edge functions"
+matches = [ { search = "url", regex = '\.workers\.dev/' } ]

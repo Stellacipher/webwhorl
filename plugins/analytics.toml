@@ -1,0 +1,411 @@
+category = "analytics"
+
+[[plugin]]
+name = "Google-Analytics"
+description = "Google Analytics"
+website = "https://analytics.google.com"
+matches = [
+  { regex = 'google-analytics\.com/(?:ga|analytics|urchin)\.js' },
+  { regex = 'googletagmanager\.com/gtag/js\?id=((?:G|UA|AW)-[A-Z0-9-]+)', account = 1 },
+  { regex = '''['"](UA-\d{4,10}-\d{1,4})['"]''', account = 1, all = true },
+]
+
+[[plugin]]
+name = "Google-Tag-Manager"
+description = "Google Tag Manager"
+matches = [ { regex = 'googletagmanager\.com/(?:gtm\.js|ns\.html)\?id=(GTM-[A-Z0-9]+)', account = 1, all = true }, { regex = 'googletagmanager\.com/gtm\.js' } ]
+
+[[plugin]]
+name = "Google-AdSense"
+description = "Google AdSense ads"
+matches = [ { regex = 'pagead2\.googlesyndication\.com' }, { regex = '(ca-pub-\d{10,20})', account = 1 } ]
+
+[[plugin]]
+name = "Facebook-Pixel"
+description = "Meta conversion tracking"
+matches = [ { regex = 'connect\.facebook\.net/[\w_]+/fbevents\.js' }, { regex = '''fbq\(\s*['"]init['"]\s*,\s*['"](\d+)['"]''', account = 1 } ]
+
+[[plugin]]
+name = "Hotjar"
+description = "Heatmaps and session recording"
+matches = [ { regex = 'static\.hotjar\.com' }, { regex = 'hjid\s*:\s*(\d+)', account = 1 } ]
+
+[[plugin]]
+name = "Matomo"
+description = "Open source analytics (formerly Piwik)"
+website = "https://matomo.org"
+matches = [ { regex = '(?:matomo|piwik)\.(?:js|php)' }, { regex = '_paq\.push', certainty = 75 } ]
+
+[[plugin]]
+name = "Plausible"
+description = "Privacy-friendly analytics"
+matches = [ { search = "script", regex = 'plausible\.io/js/' }, { regex = 'data-domain="[^"]+"[^>]*plausible', certainty = 75 } ]
+
+[[plugin]]
+name = "Fathom"
+description = "Privacy-friendly analytics"
+matches = [ { search = "script", regex = 'cdn\.usefathom\.com' } ]
+
+[[plugin]]
+name = "Cloudflare-Web-Analytics"
+description = "Cloudflare browser insights"
+matches = [ { search = "script", regex = 'static\.cloudflareinsights\.com/beacon' } ]
+
+[[plugin]]
+name = "Microsoft-Clarity"
+description = "Session recording by Microsoft"
+matches = [ { regex = 'clarity\.ms/tag/' } ]
+
+[[plugin]]
+name = "Segment"
+description = "Customer data platform"
+matches = [ { regex = 'cdn\.segment\.(?:com|io)/analytics\.js' } ]
+
+[[plugin]]
+name = "Mixpanel"
+description = "Product analytics"
+matches = [ { regex = 'cdn\.mxpnl\.com|mixpanel\.init\(' } ]
+
+[[plugin]]
+name = "Amplitude"
+description = "Product analytics"
+matches = [ { regex = 'cdn\.amplitude\.com' } ]
+
+[[plugin]]
+name = "Adobe-Analytics"
+description = "Adobe analytics and tag manager"
+matches = [ { regex = 'assets\.adobedtm\.com' }, { search = "cookie", regex = '^s_(?:cc|sq|vi)=' } ]
+
+[[plugin]]
+name = "New-Relic"
+description = "Application performance monitoring"
+matches = [ { regex = 'js-agent\.newrelic\.com|NREUM' } ]
+
+[[plugin]]
+name = "Sentry"
+description = "Error tracking"
+matches = [ { regex = 'browser\.sentry-cdn\.com|js\.sentry-cdn\.com' }, { regex = '@sentry/browser', certainty = 75 } ]
+
+[[plugin]]
+name = "Datadog-RUM"
+description = "Real user monitoring by Datadog"
+matches = [ { regex = 'datadoghq-browser-agent\.com' } ]
+
+[[plugin]]
+name = "Yandex-Metrica"
+description = "Web analytics by Yandex"
+matches = [ { regex = 'mc\.yandex\.ru/metrika' } ]
+
+[[plugin]]
+name = "LinkedIn-Insight"
+description = "LinkedIn conversion tracking"
+matches = [ { regex = 'snap\.licdn\.com/li\.lms-analytics' } ]
+
+[[plugin]]
+name = "TikTok-Pixel"
+description = "TikTok conversion tracking"
+matches = [ { regex = 'analytics\.tiktok\.com' } ]
+
+[[plugin]]
+name = "HubSpot"
+description = "Marketing automation"
+category = "widgets"
+matches = [ { regex = 'js\.hs-scripts\.com/(\d+)\.js', account = 1 }, { regex = 'js\.hsforms\.net|js\.hs-analytics\.net' } ]
+
+[[plugin]]
+name = "Mailchimp"
+description = "Email marketing"
+category = "widgets"
+matches = [ { regex = 'chimpstatic\.com|list-manage\.com' } ]
+
+[[plugin]]
+name = "Intercom"
+description = "Customer messaging"
+category = "widgets"
+matches = [ { regex = 'widget\.intercom\.io|js\.intercomcdn\.com' } ]
+
+[[plugin]]
+name = "Zendesk"
+description = "Customer support widget"
+category = "widgets"
+matches = [ { regex = 'static\.zdassets\.com' } ]
+
+[[plugin]]
+name = "Drift"
+description = "Conversational marketing chat"
+category = "widgets"
+matches = [ { regex = 'js\.driftt\.com' } ]
+
+[[plugin]]
+name = "Crisp"
+description = "Customer messaging"
+category = "widgets"
+matches = [ { regex = 'client\.crisp\.chat' } ]
+
+[[plugin]]
+name = "Tawk.to"
+description = "Live chat"
+category = "widgets"
+matches = [ { regex = 'embed\.tawk\.to' } ]
+
+[[plugin]]
+name = "OneTrust"
+description = "Cookie consent management"
+category = "widgets"
+matches = [ { regex = 'cdn\.cookielaw\.org|optanon' } ]
+
+[[plugin]]
+name = "Cookiebot"
+description = "Cookie consent management"
+category = "widgets"
+matches = [ { regex = 'consent\.cookiebot\.com' } ]
+
+[[plugin]]
+name = "YouTube-Embed"
+description = "Embedded YouTube video"
+category = "widgets"
+matches = [ { regex = 'youtube(?:-nocookie)?\.com/embed/' } ]
+
+[[plugin]]
+name = "Vimeo-Embed"
+description = "Embedded Vimeo video"
+category = "widgets"
+matches = [ { regex = 'player\.vimeo\.com/video/' } ]
+
+[[plugin]]
+name = "Google-Maps"
+description = "Embedded Google Maps"
+category = "widgets"
+matches = [ { regex = 'maps\.googleapis\.com/maps/api/js|google\.com/maps/embed' } ]
+
+[[plugin]]
+name = "AddThis"
+description = "Social sharing buttons"
+category = "widgets"
+matches = [ { regex = 's7\.addthis\.com' } ]
+
+[[plugin]]
+name = "Google-Ads"
+description = "Google Ads conversion tracking"
+matches = [ { regex = 'googleadservices\.com/pagead/conversion' }, { regex = 'googletagmanager\.com/gtag/js\?id=(AW-\d+)', account = 1 } ]
+
+[[plugin]]
+name = "DoubleClick"
+description = "Google ad serving"
+matches = [ { regex = 'securepubads\.g\.doubleclick\.net|stats\.g\.doubleclick\.net|\.doubleclick\.net/' } ]
+
+[[plugin]]
+name = "Bing-UET"
+description = "Microsoft Advertising tracking"
+matches = [ { regex = 'bat\.bing\.com/bat\.js' } ]
+
+[[plugin]]
+name = "Pinterest-Tag"
+description = "Pinterest conversion tracking"
+matches = [ { regex = 's\.pinimg\.com/ct/core\.js' } ]
+
+[[plugin]]
+name = "X-Pixel"
+description = "X (Twitter) conversion tracking"
+matches = [ { regex = 'static\.ads-twitter\.com/uwt\.js' } ]
+
+[[plugin]]
+name = "Snap-Pixel"
+description = "Snapchat conversion tracking"
+matches = [ { regex = 'sc-static\.net/scevent\.min\.js' } ]
+
+[[plugin]]
+name = "Reddit-Pixel"
+description = "Reddit conversion tracking"
+matches = [ { regex = 'redditstatic\.com/ads/pixel\.js' } ]
+
+[[plugin]]
+name = "Criteo"
+description = "Retargeting ads"
+matches = [ { regex = 'static\.criteo\.net|dynamic\.criteo\.com' } ]
+
+[[plugin]]
+name = "Taboola"
+description = "Content recommendation ads"
+matches = [ { regex = 'cdn\.taboola\.com' } ]
+
+[[plugin]]
+name = "Outbrain"
+description = "Content recommendation ads"
+matches = [ { regex = 'widgets\.outbrain\.com' } ]
+
+[[plugin]]
+name = "Amazon-Ads"
+description = "Amazon advertising"
+matches = [ { regex = 'amazon-adsystem\.com' } ]
+
+[[plugin]]
+name = "Prebid"
+description = "Header bidding for ads"
+matches = [ { regex = '(?i)prebid(?:\.min)?\.js|pbjs\.que' } ]
+
+[[plugin]]
+name = "comScore"
+description = "Audience measurement"
+matches = [ { regex = 'scorecardresearch\.com' } ]
+
+[[plugin]]
+name = "Quantcast"
+description = "Audience measurement"
+matches = [ { regex = 'quantserve\.com|quantcount\.com' } ]
+
+[[plugin]]
+name = "Chartbeat"
+description = "Real-time editorial analytics"
+matches = [ { regex = 'static\.chartbeat\.com' } ]
+
+[[plugin]]
+name = "Parse.ly"
+description = "Content analytics"
+matches = [ { regex = 'cdn\.parsely\.com|d1z2jf7jlzjs58\.cloudfront\.net' } ]
+
+[[plugin]]
+name = "Heap"
+description = "Product analytics"
+matches = [ { regex = 'cdn\.heapanalytics\.com' } ]
+
+[[plugin]]
+name = "FullStory"
+description = "Session replay"
+matches = [ { regex = 'edge\.fullstory\.com|fullstory\.com/s/fs\.js' } ]
+
+[[plugin]]
+name = "PostHog"
+description = "Open source product analytics"
+matches = [ { regex = '(?:us|eu)(?:-assets)?\.i\.posthog\.com|app\.posthog\.com|posthog\.init\(' } ]
+
+[[plugin]]
+name = "Umami"
+description = "Privacy-friendly analytics"
+matches = [ { regex = '<script[^>]+data-website-id="[0-9a-f-]{36}"' , certainty = 75 }, { search = "script", regex = 'umami\.is/script\.js|analytics\.umami\.is' } ]
+
+[[plugin]]
+name = "Simple-Analytics"
+description = "Privacy-friendly analytics"
+matches = [ { search = "script", regex = 'scripts\.simpleanalyticscdn\.com' } ]
+
+[[plugin]]
+name = "VWO"
+description = "A/B testing"
+matches = [ { regex = 'dev\.visualwebsiteoptimizer\.com' } ]
+
+[[plugin]]
+name = "Crazy-Egg"
+description = "Heatmaps"
+matches = [ { regex = 'script\.crazyegg\.com' } ]
+
+[[plugin]]
+name = "Mouseflow"
+description = "Session replay"
+matches = [ { regex = 'cdn\.mouseflow\.com' } ]
+
+[[plugin]]
+name = "Lucky-Orange"
+description = "Heatmaps and session replay"
+matches = [ { regex = 'luckyorange\.(?:com|net)' } ]
+
+[[plugin]]
+name = "Smartlook"
+description = "Session replay"
+matches = [ { regex = 'web-sdk\.smartlook\.com|rec\.smartlook\.com' } ]
+
+[[plugin]]
+name = "Pendo"
+description = "Product analytics and guides"
+matches = [ { regex = 'cdn\.pendo\.io' } ]
+
+[[plugin]]
+name = "LogRocket"
+description = "Session replay and error tracking"
+matches = [ { regex = 'cdn\.logrocket\.io|cdn\.lr-ingest\.(?:io|com)' } ]
+
+[[plugin]]
+name = "Rollbar"
+description = "Error tracking"
+matches = [ { regex = 'cdn\.rollbar\.com' } ]
+
+[[plugin]]
+name = "Bugsnag"
+description = "Error tracking"
+matches = [ { regex = 'd2wy8f7a9ursnm\.cloudfront\.net/v\d+/bugsnag|bugsnag(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Dynatrace"
+description = "Application performance monitoring"
+matches = [ { regex = 'ruxitagentjs' }, { search = "cookie", regex = '^(?:dtCookie|rxVisitor)=' } ]
+
+[[plugin]]
+name = "AppDynamics"
+description = "Application performance monitoring"
+matches = [ { regex = 'cdn\.appdynamics\.com/adrum|adrum(?:-latest)?\.js' } ]
+
+[[plugin]]
+name = "Marketo"
+description = "Marketing automation"
+matches = [ { regex = 'munchkin\.marketo\.net' } ]
+
+[[plugin]]
+name = "Pardot"
+description = "Salesforce B2B marketing automation"
+matches = [ { regex = 'pi\.pardot\.com|piAId\s*=' } ]
+
+[[plugin]]
+name = "Braze"
+description = "Customer engagement"
+matches = [ { regex = 'js\.appboycdn\.com|braze\.com/web-sdk' } ]
+
+[[plugin]]
+name = "Optimizely-Web-Experimentation"
+description = "Optimizely client-side A/B testing (formerly Optimizely X Web)"
+website = "https://www.optimizely.com/products/web-experimentation/"
+matches = [
+  { regex = '(?:cdn|cdn-pci|cdn3)\.optimizely\.com/js/(\d+)\.js', account = 1, all = true },
+  { regex = 'cdn\.optimizely\.com/js/geo\d*\.js', certainty = 75 },
+  { search = "cookie", regex = '^optimizelyEndUserId=' },
+  { search = "cookie", regex = '^optimizely(?:Segments|Buckets|Session|PendingLogEvents|RedirectData)=' },
+  { regex = '''window\[["']optimizely["']\]\s*=|window\.optimizely\s*=\s*window\.optimizely''', certainty = 75 },
+  { regex = 'logx\.optimizely\.com', certainty = 75 },
+]
+
+[[plugin]]
+name = "Optimizely-Performance-Edge"
+description = "Optimizely edge-delivered experimentation"
+website = "https://www.optimizely.com/products/web-experimentation/"
+matches = [
+  { regex = 'cdn\.optimizely\.com/public/(\d+)/s/', account = 1 },
+  { regex = 'optimizelyEdge', certainty = 75 },
+]
+
+[[plugin]]
+name = "Optimizely-Feature-Experimentation"
+description = "Optimizely feature flags and SDK experimentation (formerly Full Stack)"
+website = "https://www.optimizely.com/products/feature-experimentation/"
+matches = [
+  { regex = 'cdn\.optimizely\.com/datafiles/([A-Za-z0-9_-]+)\.json', account = 1 },
+  { regex = '@optimizely/(?:optimizely-sdk|react-sdk|js-web-sdk)(?:@([\d.]+))?', version = 1 },
+  { regex = 'optimizely-sdk(?:\.min)?\.js', certainty = 75 },
+  { search = "cookie", regex = '^optimizely-user-id=', certainty = 25 },
+]
+
+[[plugin]]
+name = "Optimizely-Data-Platform"
+description = "Optimizely customer data platform (formerly Zaius)"
+website = "https://www.optimizely.com/products/data-platform/"
+matches = [
+  { regex = 'zaius(?:-min)?\.js' },
+  { regex = 'window\.zaius\s*=|zaius\.event\(' },
+  { regex = 'd1igp3oop3iho5\.cloudfront\.net', certainty = 75 },
+  { regex = '[\w.-]*zaius\.(?:app|com)/' },
+  { search = "headers", regex = '[\w*.-]*zaius\.com|d1igp3oop3iho5\.cloudfront\.net', certainty = 75 },
+]
+
+[[plugin]]
+name = "Optimizely-Product-Recommendations"
+description = "Optimizely product recommendations (formerly Peerius)"
+website = "https://www.optimizely.com/products/product-recommendations/"
+matches = [ { regex = '[\w-]+\.peerius\.com' }, { regex = 'PeeriusCallbacks' } ]

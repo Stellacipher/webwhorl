@@ -1,0 +1,160 @@
+category = "ecommerce"
+
+[[plugin]]
+name = "Shopify"
+description = "Hosted e-commerce platform"
+website = "https://www.shopify.com"
+matches = [
+  { search = "header:x-shopid", regex = '^(\d+)$', account = 1 },
+  { search = "header:x-shopify-stage", regex = '.' },
+  { regex = 'cdn\.shopify\.com' },
+  { regex = 'Shopify\.theme\s*=' },
+]
+
+[[plugin]]
+name = "WooCommerce"
+description = "WordPress e-commerce plugin"
+website = "https://woocommerce.com"
+matches = [
+  { search = "meta:generator", regex = '^WooCommerce(?: ([\d.]+))?', version = 1 },
+  { regex = '/plugins/woocommerce/' },
+  { search = "cookie", regex = '^woocommerce_' },
+]
+
+[[plugin]]
+name = "Magento"
+description = "Adobe Commerce / Magento"
+website = "https://business.adobe.com/products/magento/magento-commerce.html"
+matches = [
+  { regex = 'text/x-magento-init' },
+  { regex = 'Mage\.Cookies', certainty = 75 },
+  { regex = '/skin/frontend/', certainty = 75 },
+  { search = "cookie", regex = '^(?:frontend|X-Magento-Vary)=', certainty = 75 },
+  { search = "header:x-magento-cache-debug", regex = '.' },
+]
+
+[[plugin]]
+name = "PrestaShop"
+description = "Open source e-commerce"
+website = "https://www.prestashop.com"
+matches = [ { search = "meta:generator", regex = '^PrestaShop' }, { search = "cookie", regex = '^PrestaShop-' } ]
+
+[[plugin]]
+name = "OpenCart"
+description = "Open source e-commerce"
+matches = [ { search = "cookie", regex = '^OCSESSID=' }, { regex = 'index\.php\?route=(?:common|product)/', certainty = 75 } ]
+
+[[plugin]]
+name = "BigCommerce"
+description = "Hosted e-commerce platform"
+matches = [ { regex = 'cdn\d*\.bigcommerce\.com' } ]
+
+[[plugin]]
+name = "Salesforce-Commerce-Cloud"
+description = "Demandware / Salesforce Commerce Cloud"
+matches = [ { regex = '/on/demandware\.(?:static|store)/' }, { search = "cookie", regex = '^dwsid=' } ]
+
+[[plugin]]
+name = "Stripe"
+description = "Payment processing"
+website = "https://stripe.com"
+matches = [ { search = "script", regex = 'js\.stripe\.com' } ]
+
+[[plugin]]
+name = "PayPal"
+description = "Payment processing"
+matches = [ { regex = 'paypal\.com/sdk/js|paypalobjects\.com' } ]
+
+[[plugin]]
+name = "Shopware"
+description = "German e-commerce platform"
+matches = [ { search = "header:sw-context-token", regex = '.' }, { search = "header:sw-version-id", regex = '.' }, { regex = 'window\.shopwareRoutes|/bundles/storefront/' , certainty = 75 } ]
+
+[[plugin]]
+name = "Ecwid"
+description = "Embeddable online store"
+matches = [ { regex = 'app\.ecwid\.com/script\.js' } ]
+
+[[plugin]]
+name = "nopCommerce"
+description = ".NET e-commerce"
+matches = [ { search = "cookie", regex = '^\.?Nop\.customer=' }, { search = "meta:generator", regex = '^nopCommerce' } ]
+
+[[plugin]]
+name = "osCommerce"
+description = "PHP e-commerce"
+matches = [ { search = "cookie", regex = '^osCsid=' } ]
+
+[[plugin]]
+name = "Zen-Cart"
+description = "PHP e-commerce"
+matches = [ { search = "cookie", regex = '^zenid=' } ]
+
+[[plugin]]
+name = "Snipcart"
+description = "Shopping cart for any site"
+matches = [ { regex = 'cdn\.snipcart\.com' } ]
+
+[[plugin]]
+name = "Square"
+description = "Square payments"
+matches = [ { regex = 'web\.squarecdn\.com|js\.squareup\.com' } ]
+
+[[plugin]]
+name = "Braintree"
+description = "PayPal's payment gateway"
+matches = [ { regex = 'js\.braintreegateway\.com' } ]
+
+[[plugin]]
+name = "Adyen"
+description = "Payment platform"
+matches = [ { regex = 'checkoutshopper-(?:live|test)\.adyen\.com' } ]
+
+[[plugin]]
+name = "Paddle"
+description = "Payments for software"
+matches = [ { regex = 'cdn\.paddle\.com/paddle/' } ]
+
+[[plugin]]
+name = "Klarna"
+description = "Buy now, pay later"
+matches = [ { regex = 'x\.klarnacdn\.net|js\.klarna\.com' } ]
+
+[[plugin]]
+name = "Afterpay"
+description = "Buy now, pay later"
+matches = [ { regex = 'js\.afterpay\.com|static\.afterpay\.com' } ]
+
+[[plugin]]
+name = "Gumroad"
+description = "Creator storefront"
+matches = [ { regex = 'gumroad\.com/js/gumroad' } ]
+
+[[plugin]]
+name = "Klaviyo"
+description = "E-commerce email marketing"
+matches = [ { regex = 'static\.klaviyo\.com' } ]
+
+[[plugin]]
+name = "Yotpo"
+description = "Reviews and loyalty"
+matches = [ { regex = 'staticw2\.yotpo\.com|cdn-widgetsrepository\.yotpo\.com' } ]
+
+[[plugin]]
+name = "Trustpilot"
+description = "Review widget"
+matches = [ { regex = 'widget\.trustpilot\.com' } ]
+
+[[plugin]]
+name = "Algolia"
+description = "Hosted search"
+matches = [ { regex = 'algoliasearch|algolianet\.com|\.algolia\.net' } ]
+
+[[plugin]]
+name = "Optimizely-Commerce"
+description = "Optimizely Customized Commerce (formerly Episerver Commerce)"
+website = "https://www.optimizely.com/products/commerce/"
+matches = [
+  { search = "cookie", regex = '^EPiServer_Commerce_AnonymousId=' },
+  { regex = 'EPiServer\.Commerce|Mediachase\.Commerce', certainty = 75 },
+]

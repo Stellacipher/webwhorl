@@ -1,0 +1,396 @@
+# Self-hosted applications, admin panels and devices.
+category = "apps"
+
+[[plugin]]
+name = "phpMyAdmin"
+description = "MySQL administration tool"
+website = "https://www.phpmyadmin.net"
+matches = [
+  { search = "title", regex = 'phpMyAdmin' },
+  { search = "cookie", regex = '^(?:phpMyAdmin|pma_lang)=' },
+  { url = "/phpmyadmin/", regex = 'phpMyAdmin' },
+]
+
+[[plugin]]
+name = "Adminer"
+description = "Database management in a single PHP file"
+matches = [ { regex = 'Adminer</a> <span class="version">([\d.]+)', version = 1 }, { search = "title", regex = 'Adminer' } ]
+
+[[plugin]]
+name = "Jenkins"
+description = "Automation server"
+website = "https://www.jenkins.io"
+matches = [
+  { search = "header:x-jenkins", regex = '^(.+)$', version = 1 },
+  { search = "header:x-hudson", regex = '.' },
+  { search = "title", regex = 'Jenkins', certainty = 75 },
+]
+
+[[plugin]]
+name = "GitLab"
+description = "DevOps platform"
+website = "https://about.gitlab.com"
+matches = [
+  { search = "cookie", regex = '^_gitlab_session=' },
+  { regex = 'gon\.gitlab_url' },
+  { search = "meta:og:site_name", regex = '^GitLab$' },
+]
+
+[[plugin]]
+name = "Gitea"
+description = "Self-hosted Git service"
+matches = [ { search = "cookie", regex = '^i_like_gitea=' }, { regex = 'Powered by Gitea(?:\s+Version:\s*([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Forgejo"
+description = "Self-hosted Git service (Gitea fork)"
+matches = [ { regex = 'Powered by Forgejo' } ]
+
+[[plugin]]
+name = "Grafana"
+description = "Observability dashboards"
+website = "https://grafana.com"
+matches = [ { regex = 'window\.grafanaBootData' }, { search = "cookie", regex = '^grafana_session=' } ]
+
+[[plugin]]
+name = "Kibana"
+description = "Elasticsearch dashboards"
+matches = [ { search = "header:kbn-name", regex = '.' }, { search = "header:kbn-version", regex = '^(.+)$', version = 1 } ]
+
+[[plugin]]
+name = "Prometheus"
+description = "Monitoring system"
+matches = [ { search = "title", regex = '^Prometheus ' } ]
+
+[[plugin]]
+name = "Confluence"
+description = "Atlassian wiki"
+matches = [
+  { search = "header:x-confluence-request-time", regex = '.' },
+  { regex = 'name="ajs-version-number" content="([\d.]+)"', version = 1, certainty = 75 },
+  { regex = 'confluence-base-url' },
+]
+
+[[plugin]]
+name = "Jira"
+description = "Atlassian issue tracker"
+matches = [
+  { regex = '<meta name="application-name" content="JIRA"[^>]*data-version="([\d.]+)"', version = 1 },
+  { search = "cookie", regex = '^atlassian\.xsrf\.token=', certainty = 75 },
+]
+
+[[plugin]]
+name = "Bitbucket"
+description = "Atlassian Git hosting"
+matches = [ { regex = 'bitbucket-(?:server|data-center)' } ]
+
+[[plugin]]
+name = "SharePoint"
+description = "Microsoft SharePoint"
+matches = [
+  { search = "header:microsoftsharepointteamservices", regex = '^(.+)$', version = 1 },
+  { search = "header:sprequestguid", regex = '.' },
+]
+
+[[plugin]]
+name = "Outlook-Web-App"
+description = "Microsoft Exchange webmail"
+matches = [
+  { search = "header:x-owa-version", regex = '^(.+)$', version = 1 },
+  { regex = '/owa/auth/' },
+]
+
+[[plugin]]
+name = "Roundcube"
+description = "Webmail"
+matches = [ { search = "title", regex = 'Roundcube Webmail' }, { search = "cookie", regex = '^roundcube_sessid=' } ]
+
+[[plugin]]
+name = "Nextcloud"
+description = "Self-hosted file sync"
+matches = [ { search = "title", regex = 'Nextcloud' , certainty = 75 }, { regex = 'oc_requesttoken|data-requesttoken', certainty = 75 }, { url = "/status.php", regex = '"productname":"Nextcloud".*?"versionstring":"([^"]+)"', version = 1 } ]
+
+[[plugin]]
+name = "Swagger-UI"
+description = "API documentation UI"
+matches = [ { regex = 'swagger-ui(?:-bundle)?(?:\.js|\.css)|id="swagger-ui"' } ]
+
+[[plugin]]
+name = "Keycloak"
+description = "Identity and access management"
+matches = [ { regex = '/auth/resources/[\w.-]+/login/keycloak|kc-form-login' }, { search = "cookie", regex = '^KEYCLOAK_' } ]
+
+[[plugin]]
+name = "Odoo"
+description = "Business apps suite"
+matches = [ { search = "meta:generator", regex = '^Odoo' }, { regex = 'odoo\.define\(|/web/assets/' , certainty = 75 } ]
+
+[[plugin]]
+name = "Synology-DSM"
+description = "Synology NAS management"
+matches = [ { search = "title", regex = 'Synology' , certainty = 75 }, { regex = 'SYNO\.SDS' } ]
+
+[[plugin]]
+name = "Portainer"
+description = "Container management UI"
+matches = [ { search = "title", regex = '^Portainer$' } ]
+
+[[plugin]]
+name = "pfSense"
+description = "Firewall distribution"
+matches = [ { search = "title", regex = 'pfSense' } ]
+
+[[plugin]]
+name = "Fortinet-FortiGate"
+description = "Fortinet firewall login"
+matches = [ { regex = 'ftnt-fortinet-grid|/remote/login\?lang=', certainty = 75 }, { search = "cookie", regex = '^SVPNCOOKIE=' } ]
+
+[[plugin]]
+name = "Citrix-Gateway"
+description = "Citrix NetScaler gateway"
+matches = [ { search = "cookie", regex = '^NSC_' }, { regex = '/vpn/index\.html|/logon/LogonPoint/' } ]
+
+[[plugin]]
+name = "Apache-Default-Page"
+description = "Apache default welcome page"
+matches = [ { search = "title", regex = '^Apache2 (?:Ubuntu|Debian) Default Page|^Test Page for the (?:Apache|HTTP) Server' } ]
+
+[[plugin]]
+name = "nginx-Default-Page"
+description = "nginx default welcome page"
+matches = [ { search = "title", regex = '^Welcome to nginx!$' } ]
+
+[[plugin]]
+name = "IIS-Default-Page"
+description = "IIS default welcome page"
+matches = [ { search = "title", regex = '^IIS Windows Server$|^IIS\d? Welcome' } ]
+
+[[plugin]]
+name = "Directory-Listing"
+description = "Web server directory index"
+matches = [ { search = "title", regex = '^Index of /' } ]
+
+[[plugin]]
+name = "Kubernetes-Dashboard"
+description = "Kubernetes web UI"
+matches = [ { search = "title", regex = '^Kubernetes Dashboard$' } ]
+
+[[plugin]]
+name = "Argo-CD"
+description = "GitOps continuous delivery"
+matches = [ { search = "title", regex = '^Argo CD$' } ]
+
+[[plugin]]
+name = "Rancher"
+description = "Kubernetes management"
+matches = [ { search = "title", regex = '^Rancher$' } ]
+
+[[plugin]]
+name = "Harbor"
+description = "Container registry"
+matches = [ { search = "title", regex = '^Harbor$' } ]
+
+[[plugin]]
+name = "SonarQube"
+description = "Code quality server"
+matches = [ { search = "title", regex = 'SonarQube' } ]
+
+[[plugin]]
+name = "Artifactory"
+description = "JFrog artifact repository"
+matches = [ { search = "header:x-artifactory-id", regex = '.' }, { search = "header:x-jfrog-version", regex = 'Artifactory/([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "TeamCity"
+description = "JetBrains CI server"
+matches = [ { search = "header:teamcity-node-id", regex = '.' }, { search = "title", regex = 'TeamCity' , certainty = 75 } ]
+
+[[plugin]]
+name = "Gogs"
+description = "Self-hosted Git service"
+matches = [ { search = "cookie", regex = '^i_like_gogs=' } ]
+
+[[plugin]]
+name = "Mattermost"
+description = "Team chat"
+matches = [ { search = "title", regex = '^Mattermost$' } ]
+
+[[plugin]]
+name = "Rocket.Chat"
+description = "Team chat"
+matches = [ { search = "title", regex = 'Rocket\.Chat' } ]
+
+[[plugin]]
+name = "Zabbix"
+description = "Infrastructure monitoring"
+matches = [ { search = "title", regex = 'Zabbix' }, { search = "cookie", regex = '^zbx_session=' } ]
+
+[[plugin]]
+name = "Nagios"
+description = "Infrastructure monitoring"
+matches = [ { search = "title", regex = '^Nagios' }, { search = "header:www-authenticate", regex = 'Nagios' } ]
+
+[[plugin]]
+name = "Uptime-Kuma"
+description = "Self-hosted uptime monitor"
+matches = [ { search = "title", regex = '^Uptime Kuma' } ]
+
+[[plugin]]
+name = "Metabase"
+description = "Business intelligence"
+matches = [ { search = "title", regex = '^Metabase$' } ]
+
+[[plugin]]
+name = "Apache-Superset"
+description = "Data exploration"
+matches = [ { search = "title", regex = '^Superset$' } ]
+
+[[plugin]]
+name = "Apache-Airflow"
+description = "Workflow scheduler"
+matches = [ { search = "title", regex = 'Airflow' , certainty = 75 } ]
+
+[[plugin]]
+name = "Jupyter"
+description = "Jupyter Notebook / JupyterLab / JupyterHub"
+matches = [ { search = "title", regex = '^(?:Jupyter(?:Lab|Hub| Notebook| Server)?|Home Page - Select or create a notebook)$' }, { regex = 'jupyter-config-data' } ]
+
+[[plugin]]
+name = "Elasticsearch"
+description = "Search engine REST API"
+matches = [ { regex = '"tagline"\s*:\s*"You Know, for Search"' }, { regex = '"cluster_name"[\s\S]*?"number"\s*:\s*"([\d.]+)"', version = 1, certainty = 75 } ]
+
+[[plugin]]
+name = "RabbitMQ"
+description = "Message broker management UI"
+matches = [ { search = "title", regex = '^RabbitMQ Management$' } ]
+
+[[plugin]]
+name = "Apache-Solr"
+description = "Search platform admin UI"
+matches = [ { search = "title", regex = '^Solr Admin$' } ]
+
+[[plugin]]
+name = "Splunk"
+description = "Log analytics"
+matches = [ { search = "title", regex = 'Splunk' , certainty = 75 }, { search = "cookie", regex = '^splunkweb_csrf_token' } ]
+
+[[plugin]]
+name = "Home-Assistant"
+description = "Home automation"
+matches = [ { search = "title", regex = '^Home Assistant$' } ]
+
+[[plugin]]
+name = "Plex"
+description = "Media server"
+matches = [ { search = "header:x-plex-protocol", regex = '.' }, { search = "title", regex = '^Plex$' } ]
+
+[[plugin]]
+name = "Jellyfin"
+description = "Media server"
+matches = [ { search = "title", regex = '^Jellyfin$' } ]
+
+[[plugin]]
+name = "Pi-hole"
+description = "Network ad blocker"
+matches = [ { search = "title", regex = 'Pi-hole' }, { search = "header:x-pi-hole", regex = '.' } ]
+
+[[plugin]]
+name = "OpenWrt"
+description = "Router firmware (LuCI web UI)"
+matches = [ { regex = '/cgi-bin/luci' }, { search = "title", regex = 'LuCI', certainty = 75 } ]
+
+[[plugin]]
+name = "MikroTik-RouterOS"
+description = "MikroTik router admin"
+matches = [ { search = "title", regex = 'RouterOS' }, { regex = 'mikrotik', certainty = 25 } ]
+
+[[plugin]]
+name = "UniFi"
+description = "Ubiquiti UniFi controller"
+matches = [ { search = "title", regex = '^UniFi' } ]
+
+[[plugin]]
+name = "QNAP"
+description = "QNAP NAS management"
+matches = [ { search = "title", regex = 'QNAP|QTS' , certainty = 75 }, { regex = '/cgi-bin/QTS\.cgi' }, { regex = '(?i)qnap', certainty = 25 } ]
+
+[[plugin]]
+name = "TrueNAS"
+description = "NAS operating system"
+matches = [ { search = "title", regex = 'TrueNAS|FreeNAS' } ]
+
+[[plugin]]
+name = "VMware-ESXi"
+description = "VMware hypervisor host client"
+matches = [ { search = "title", regex = 'VMware ESXi' }, { regex = 'ID_EESX_Welcome' } ]
+
+[[plugin]]
+name = "VMware-vCenter"
+description = "VMware vSphere management"
+matches = [ { search = "title", regex = 'vSphere|vCenter' , certainty = 75 }, { regex = 'ID_VC_Welcome' } ]
+
+[[plugin]]
+name = "Dell-iDRAC"
+description = "Dell server remote management"
+matches = [ { search = "title", regex = 'iDRAC' } ]
+
+[[plugin]]
+name = "HPE-iLO"
+description = "HPE server remote management"
+matches = [ { search = "title", regex = '\biLO\b' }, { search = "header:server", regex = 'HP-iLO-Server' } ]
+
+[[plugin]]
+name = "Cockpit"
+description = "Linux server web console"
+matches = [ { regex = 'cockpit/static/login\.js|id="login-user-input"' } ]
+
+[[plugin]]
+name = "Ivanti-Connect-Secure"
+description = "Ivanti (Pulse Secure) VPN"
+matches = [ { regex = '/dana-na/' }, { search = "cookie", regex = '^DSSignInURL=' } ]
+
+[[plugin]]
+name = "Palo-Alto-GlobalProtect"
+description = "Palo Alto Networks VPN portal"
+matches = [ { regex = '/global-protect/' }, { search = "title", regex = 'GlobalProtect' } ]
+
+[[plugin]]
+name = "Cisco-ASA"
+description = "Cisco AnyConnect / ASA VPN portal"
+matches = [ { regex = '/\+CSCOE\+/' }, { search = "cookie", regex = '^webvpn' } ]
+
+[[plugin]]
+name = "OpenVPN-Access-Server"
+description = "OpenVPN admin and client portal"
+matches = [ { search = "title", regex = 'OpenVPN' , certainty = 75 }, { regex = 'openvpn-as|OpenVPN Access Server' } ]
+
+[[plugin]]
+name = "Zimbra"
+description = "Email and collaboration"
+matches = [ { search = "title", regex = 'Zimbra' }, { search = "cookie", regex = '^ZM_(?:TEST|LOGIN_CSRF)=' } ]
+
+[[plugin]]
+name = "SquirrelMail"
+description = "PHP webmail"
+matches = [ { search = "title", regex = 'SquirrelMail' }, { search = "cookie", regex = '^SQMSESSID=' } ]
+
+[[plugin]]
+name = "Frappe"
+description = "Frappe framework / ERPNext"
+matches = [ { search = "cookie", regex = '^system_user=' , certainty = 75 }, { regex = 'frappe\.(?:boot|csrf_token)' } ]
+
+[[plugin]]
+name = "Hikvision"
+description = "Hikvision camera / NVR"
+matches = [ { regex = 'doc/page/login\.asp' }, { search = "header:server", regex = '^(?:App-webs|DNVRS-Webs|Hikvision-Webs)' } ]
+
+[[plugin]]
+name = "Grafana-Loki"
+description = "Log aggregation"
+matches = [ { url = "/loki/api/v1/status/buildinfo", regex = '"version"\s*:\s*"([\d.]+)"', version = 1 } ]
+
+[[plugin]]
+name = "Tomcat-Manager"
+description = "Apache Tomcat manager app is reachable"
+matches = [ { url = "/manager/html", status = 401, search = "header:www-authenticate", regex = 'Tomcat Manager Application' } ]

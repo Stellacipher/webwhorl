@@ -1,0 +1,255 @@
+category = "framework"
+
+[[plugin]]
+name = "Express"
+description = "Express web framework for Node.js"
+website = "https://expressjs.com"
+matches = [ { search = "header:x-powered-by", regex = '^Express$' } ]
+
+[[plugin]]
+name = "Next.js"
+description = "React framework by Vercel"
+website = "https://nextjs.org"
+matches = [
+  { search = "header:x-powered-by", regex = '^Next\.js(?: ([\d.]+))?', version = 1 },
+  { regex = '/_next/static/' },
+  { text = 'id="__NEXT_DATA__"' },
+  { search = "header:x-nextjs-cache", regex = '.' },
+]
+
+[[plugin]]
+name = "Nuxt"
+description = "Vue framework"
+website = "https://nuxt.com"
+matches = [ { regex = '/_nuxt/' }, { regex = 'window\.__NUXT__' }, { text = 'id="__nuxt"' } ]
+
+[[plugin]]
+name = "Gatsby"
+description = "React static site generator"
+website = "https://www.gatsbyjs.com"
+matches = [ { search = "meta:generator", regex = '^Gatsby(?: ([\d.]+))?', version = 1 }, { text = 'id="___gatsby"' } ]
+
+[[plugin]]
+name = "Remix"
+description = "React framework"
+matches = [ { regex = 'window\.__remixContext' } ]
+
+[[plugin]]
+name = "SvelteKit"
+description = "Svelte application framework"
+matches = [ { regex = 'data-sveltekit-[a-z]+' }, { regex = '__sveltekit_[a-z0-9]+' } ]
+
+[[plugin]]
+name = "Astro"
+description = "Content-focused web framework"
+website = "https://astro.build"
+matches = [ { search = "meta:generator", regex = '^Astro(?: v?([\d.]+))?', version = 1 }, { regex = '<astro-island' } ]
+
+[[plugin]]
+name = "Django"
+description = "Python web framework"
+website = "https://www.djangoproject.com"
+matches = [
+  { search = "cookie", regex = '^csrftoken=', certainty = 75 },
+  { text = 'name="csrfmiddlewaretoken"' },
+  { search = "cookie", regex = '^django_language=' },
+]
+
+[[plugin]]
+name = "Flask"
+description = "Python microframework"
+matches = [ { search = "header:server", regex = 'Werkzeug', certainty = 75 } ]
+
+[[plugin]]
+name = "Laravel"
+description = "PHP web framework"
+website = "https://laravel.com"
+matches = [
+  { search = "cookie", regex = '^laravel_session=' },
+  { search = "cookie", regex = '^XSRF-TOKEN=', certainty = 25 },
+]
+
+[[plugin]]
+name = "Symfony"
+description = "PHP web framework"
+matches = [ { search = "header:x-debug-token", regex = '.' }, { search = "cookie", regex = '^sf_redirect=' } ]
+
+[[plugin]]
+name = "CodeIgniter"
+description = "PHP web framework"
+matches = [ { search = "cookie", regex = '^ci_session=' } ]
+
+[[plugin]]
+name = "CakePHP"
+description = "PHP web framework"
+matches = [ { search = "cookie", regex = '^CAKEPHP=' } ]
+
+[[plugin]]
+name = "Yii"
+description = "PHP web framework"
+matches = [ { search = "cookie", regex = '^YII_CSRF_TOKEN=' }, { regex = 'name="_csrf-(?:frontend|backend)"' } ]
+
+[[plugin]]
+name = "Ruby-on-Rails"
+description = "Ruby web framework"
+website = "https://rubyonrails.org"
+matches = [
+  { search = "meta:csrf-param", regex = '^authenticity_token$' },
+  { search = "cookie", regex = '^_[a-z0-9_]+_session=', certainty = 25 },
+  { search = "header:x-runtime", regex = '^[\d.]+$', certainty = 25 },
+]
+
+[[plugin]]
+name = "Spring"
+description = "Java Spring framework"
+matches = [
+  { text = "Whitelabel Error Page" },
+  { search = "header:x-application-context", regex = '.' },
+]
+
+[[plugin]]
+name = "Struts"
+description = "Apache Struts Java framework"
+matches = [ { search = "url", regex = '\.action(?:$|\?)', certainty = 25 }, { regex = 'struts-tags|/struts/' , certainty = 75 } ]
+
+[[plugin]]
+name = "ASP.NET-MVC"
+description = "ASP.NET MVC"
+matches = [ { search = "header:x-aspnetmvc-version", regex = '^(.+)$', version = 1 }, { regex = 'name="__RequestVerificationToken"', certainty = 75 } ]
+
+[[plugin]]
+name = "Blazor"
+description = "ASP.NET Core Blazor"
+matches = [ { regex = '_framework/blazor\.(?:server|webassembly|web)\.js' } ]
+
+[[plugin]]
+name = "Phoenix"
+description = "Elixir web framework"
+matches = [ { regex = 'data-phx-(?:main|session|static)' }, { search = "cookie", regex = '^_[a-z0-9_]+_key=SFMyNTY', certainty = 75 } ]
+
+[[plugin]]
+name = "Hugo"
+description = "Go static site generator"
+website = "https://gohugo.io"
+matches = [ { search = "meta:generator", regex = '^Hugo(?: ([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Jekyll"
+description = "Ruby static site generator"
+website = "https://jekyllrb.com"
+matches = [ { search = "meta:generator", regex = '^Jekyll(?: v([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Docusaurus"
+description = "Documentation site generator"
+matches = [ { search = "meta:generator", regex = '^Docusaurus(?: v([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "MkDocs"
+description = "Python documentation generator"
+matches = [ { search = "meta:generator", regex = '^mkdocs-([\d.]+)', version = 1 } ]
+
+[[plugin]]
+name = "Sphinx"
+description = "Python documentation generator"
+matches = [ { regex = 'Created using <a href="https?://(?:www\.)?sphinx-doc\.org/?">Sphinx</a> ([\d.]+)', version = 1 }, { search = "meta:generator", regex = '^Sphinx(?: ([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "FastAPI"
+description = "Python API framework"
+matches = [ { search = "title", regex = '^FastAPI - Swagger UI$' }, { url = "/docs", search = "title", regex = ' - Swagger UI$' , certainty = 75 }, { url = "/openapi.json", regex = '"openapi"\s*:\s*"([\d.]+)"', module = 1, certainty = 75 } ]
+
+[[plugin]]
+name = "Sails.js"
+description = "Node.js MVC framework"
+matches = [ { search = "header:x-powered-by", regex = '^Sails' }, { search = "cookie", regex = '^sails\.sid=' } ]
+
+[[plugin]]
+name = "Meteor"
+description = "Full-stack JavaScript platform"
+matches = [ { regex = '__meteor_runtime_config__' } ]
+
+[[plugin]]
+name = "Qwik"
+description = "Resumable web framework"
+matches = [ { regex = '\sq:container=' } ]
+
+[[plugin]]
+name = "Livewire"
+description = "Laravel full-stack components"
+matches = [ { regex = '\swire:(?:id|snapshot|click|model)=' }, { search = "script", regex = '/livewire/livewire(?:\.min)?\.js' } ]
+
+[[plugin]]
+name = "Inertia.js"
+description = "Server-driven SPA adapter"
+matches = [ { regex = 'id="app" data-page="\{&quot;component&quot;' } ]
+
+[[plugin]]
+name = "Hotwire-Turbo"
+description = "HTML-over-the-wire navigation"
+matches = [ { regex = '<turbo-frame[\s>]' }, { search = "script", regex = '@hotwired/turbo' }, { search = "meta:turbo-visit-control", regex = '.' } ]
+
+[[plugin]]
+name = "Ext-JS"
+description = "Sencha JavaScript application framework"
+matches = [ { search = "script", regex = '(?i)ext-all(?:-debug)?\.js' } ]
+
+[[plugin]]
+name = "Zend-Framework"
+description = "PHP framework (now Laminas)"
+matches = [ { search = "header:x-powered-by", regex = 'Zend(?:Server)?(?: ?([\d.]+))?', version = 1, certainty = 75 } ]
+
+[[plugin]]
+name = "Hexo"
+description = "Node.js static site generator"
+matches = [ { search = "meta:generator", regex = '^Hexo(?: ([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Eleventy"
+description = "JavaScript static site generator"
+matches = [ { search = "meta:generator", regex = '^Eleventy(?: v?([\d.]+))?', version = 1 } ]
+
+[[plugin]]
+name = "Pelican"
+description = "Python static site generator"
+matches = [ { search = "meta:generator", regex = '^Pelican' } ]
+
+[[plugin]]
+name = "VuePress"
+description = "Vue-powered static site generator"
+matches = [ { search = "meta:generator", regex = '^VuePress(?: ([\d.]+\S*))?', version = 1 } ]
+
+[[plugin]]
+name = "VitePress"
+description = "Vite-powered documentation generator"
+matches = [ { search = "meta:generator", regex = '^VitePress(?: v?([\d.]+\S*))?', version = 1 } ]
+
+[[plugin]]
+name = "Zola"
+description = "Rust static site generator"
+matches = [ { search = "meta:generator", regex = '^Zola' } ]
+
+[[plugin]]
+name = "Read-the-Docs"
+description = "Documentation hosting"
+matches = [ { regex = '(?:media|assets)\.readthedocs\.org|readthedocs-(?:data|analytics|doc-embed)|/_/static/javascript/readthedocs' } ]
+
+[[plugin]]
+name = "GitBook"
+description = "Documentation platform"
+matches = [ { search = "meta:generator", regex = '^GitBook(?: ([\d.]+))?', version = 1 }, { regex = 'gitbook-[a-z0-9]+\.(?:js|css)|app\.gitbook\.com', certainty = 75 } ]
+
+[[plugin]]
+name = "webpack"
+description = "JavaScript bundler"
+matches = [ { regex = 'webpackChunk[\w$]*|webpackJsonp' } ]
+
+[[plugin]]
+name = "styled-components"
+description = "CSS-in-JS library"
+matches = [ { regex = '<style[^>]+data-styled(?:-version="([\d.]+)")?', version = 1 } ]
+
+[[plugin]]
+name = "Emotion"
+description = "CSS-in-JS library"
+matches = [ { regex = '<style[^>]+data-emotion=' } ]

@@ -1,0 +1,182 @@
+# Embedded third-party widgets: chat, consent, social, video, forms.
+category = "widgets"
+
+[[plugin]]
+name = "LiveChat"
+description = "Live chat"
+matches = [ { regex = 'cdn\.livechatinc\.com' } ]
+
+[[plugin]]
+name = "Freshchat"
+description = "Freshworks chat and helpdesk"
+matches = [ { regex = 'wchat\.freshchat\.com|widget\.freshworks\.com' } ]
+
+[[plugin]]
+name = "Olark"
+description = "Live chat"
+matches = [ { regex = 'static\.olark\.com' } ]
+
+[[plugin]]
+name = "Tidio"
+description = "Live chat"
+matches = [ { regex = 'code\.tidio\.co' } ]
+
+[[plugin]]
+name = "OneSignal"
+description = "Push notifications"
+matches = [ { regex = 'cdn\.onesignal\.com' } ]
+
+[[plugin]]
+name = "Calendly"
+description = "Scheduling embed"
+matches = [ { regex = 'assets\.calendly\.com' } ]
+
+[[plugin]]
+name = "Typeform"
+description = "Form embed"
+matches = [ { regex = 'embed\.typeform\.com' } ]
+
+[[plugin]]
+name = "Disqus"
+description = "Comment system"
+matches = [ { regex = '[\w-]+\.disqus\.com/(?:embed|count)\.js' } ]
+
+[[plugin]]
+name = "Gravatar"
+description = "Avatar service"
+matches = [ { regex = '(?:secure\.|www\.|\d\.)?gravatar\.com/avatar/' } ]
+
+[[plugin]]
+name = "X-Embed"
+description = "Embedded X (Twitter) posts and buttons"
+matches = [ { regex = 'platform\.twitter\.com/widgets\.js' } ]
+
+[[plugin]]
+name = "Facebook-SDK"
+description = "Facebook JavaScript SDK"
+matches = [ { regex = 'connect\.facebook\.net/[\w_]+/sdk\.js' } ]
+
+[[plugin]]
+name = "Instagram-Embed"
+description = "Embedded Instagram posts"
+matches = [ { regex = 'instagram\.com/embed\.js' } ]
+
+[[plugin]]
+name = "Spotify-Embed"
+description = "Embedded Spotify player"
+matches = [ { regex = 'open\.spotify\.com/embed' } ]
+
+[[plugin]]
+name = "SoundCloud-Embed"
+description = "Embedded SoundCloud player"
+matches = [ { regex = 'w\.soundcloud\.com/player' } ]
+
+[[plugin]]
+name = "Wistia"
+description = "Video hosting"
+matches = [ { regex = 'fast\.wistia\.(?:com|net)' } ]
+
+[[plugin]]
+name = "Brightcove"
+description = "Video platform"
+matches = [ { regex = 'players\.brightcove\.net' } ]
+
+[[plugin]]
+name = "ShareThis"
+description = "Social sharing buttons"
+matches = [ { regex = 'sharethis\.com/(?:button|loader)' } ]
+
+[[plugin]]
+name = "Usercentrics"
+description = "Cookie consent management"
+matches = [ { regex = 'app\.usercentrics\.eu|web\.cmp\.usercentrics\.eu' } ]
+
+[[plugin]]
+name = "TrustArc"
+description = "Cookie consent management"
+matches = [ { regex = 'consent\.trustarc\.com' } ]
+
+[[plugin]]
+name = "Osano"
+description = "Cookie consent management"
+matches = [ { regex = 'cmp\.osano\.com' } ]
+
+[[plugin]]
+name = "Termly"
+description = "Cookie consent management"
+matches = [ { regex = 'app\.termly\.io' } ]
+
+[[plugin]]
+name = "CookieYes"
+description = "Cookie consent management"
+matches = [ { regex = 'cdn-cookieyes\.com' } ]
+
+[[plugin]]
+name = "iubenda"
+description = "Privacy and consent management"
+matches = [ { regex = 'cdn\.iubenda\.com|iubenda\.com/cs/' } ]
+
+[[plugin]]
+name = "Didomi"
+description = "Consent management"
+matches = [ { regex = 'sdk\.privacy-center\.org' } ]
+
+[[plugin]]
+name = "Quantcast-Choice"
+description = "Consent management (IAB TCF)"
+matches = [ { regex = 'cmp\.quantcast\.com' } ]
+
+[[plugin]]
+name = "OptinMonster"
+description = "Lead capture popups"
+matches = [ { regex = 'a\.omappapi\.com' } ]
+
+[[plugin]]
+name = "Sumo"
+description = "Lead capture tools"
+matches = [ { regex = 'load\.sumo\.com' } ]
+
+[[plugin]]
+name = "Google-Translate-Widget"
+description = "Website translation dropdown"
+matches = [ { regex = 'translate\.google\.com/translate_a/element\.js' } ]
+
+[[plugin]]
+name = "Weglot"
+description = "Website translation"
+matches = [ { regex = 'cdn\.weglot\.com' } ]
+
+[[plugin]]
+name = "Statuspage"
+description = "Atlassian status page embed"
+matches = [ { regex = 'cdn\.statuspage\.io|\.statuspage\.io/embed' } ]
+
+[[plugin]]
+name = "Appcues"
+description = "User onboarding"
+matches = [ { regex = 'fast\.appcues\.com' } ]
+
+[[plugin]]
+name = "Auth0"
+description = "Authentication service"
+matches = [ { regex = 'cdn\.auth0\.com|[\w-]+\.auth0\.com/' } ]
+
+[[plugin]]
+name = "Okta"
+description = "Identity provider"
+matches = [ { regex = 'ok\d+static\.oktacdn\.com|global\.oktacdn\.com|[\w-]+\.okta\.com/' } ]
+
+[[plugin]]
+name = "Clerk"
+description = "Authentication service"
+matches = [ { regex = '@clerk/clerk-js|clerk\.[\w.-]+/npm/@clerk|\.clerk\.accounts\.dev' } ]
+
+[[plugin]]
+name = "Google-Sign-In"
+description = "Sign in with Google"
+matches = [ { regex = 'accounts\.google\.com/gsi/client' } ]
+
+[[plugin]]
+name = "Supabase"
+description = "Postgres backend-as-a-service"
+matches = [ { regex = '[a-z0-9]{20}\.supabase\.co' } ]
